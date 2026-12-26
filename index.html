@@ -28,8 +28,8 @@ button:disabled{cursor:default}
 .heart{animation:heartUp 1.2s steps(8) forwards}
 @keyframes heartUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
 @media (prefers-reduced-motion: reduce){.heart{animation:heartFade 1.2s steps(4) forwards}@keyframes heartFade{to{opacity:0}}}
-.bubble{position:absolute;bottom:34px;background:#fff4fb;color:#12041a;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1;padding:7px 8px;white-space:nowrap;box-shadow:3px 3px 0 #000;animation:wob .5s steps(2) infinite;z-index:3}
-.bubble::after{content:'';position:absolute;bottom:-9px;width:9px;height:9px;background:#fff4fb;clip-path:polygon(0 0,100% 0,100% 33%,67% 33%,67% 66%,33% 66%,33% 100%,0 100%)}
+.bubble{position:absolute;bottom:38px;background:#fff4fb;color:#12041a;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1;padding:8px 9px;white-space:nowrap;box-shadow:0 -3px 0 0 #ff3d9a,0 3px 0 0 #ff3d9a,-3px 0 0 0 #ff3d9a,3px 0 0 0 #ff3d9a;animation:wob .5s steps(2) infinite;z-index:3;image-rendering:pixelated}
+.bubble::after{content:'';position:absolute;bottom:-9px;width:15px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' width='15' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff3d9a' d='M0 0h1v1h-1z M4 0h1v1h-1z M1 1h1v1h-1z M3 1h1v1h-1z M2 2h1v1h-1z'/%3E%3Cpath fill='%23fff4fb' d='M1 0h3v1h-3z M2 1h1v1h-1z'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;image-rendering:pixelated}
 .bubble.tailL::after{left:8px}
 .bubble.tailR::after{right:8px;transform:scaleX(-1)}
 @keyframes wob{50%{transform:translateY(-2px)}}
@@ -38,6 +38,16 @@ button:disabled{cursor:default}
 .toolbtn{display:grid;place-items:center;width:100%;height:42px;background:#12041a;color:#ffd0e8;border:0;border-top:3px dashed #5a2a73;cursor:pointer;padding:0}
 .toolbtn:first-child{border-top:0}
 .toolbtn[aria-pressed="true"]{background:#ff3d9a;color:#12041a}
+/* hover colors */
+a[style*="Press Start 2P"]:hover,button[id$="-play"]:not(:disabled):hover{background:#ffd0e8 !important;color:#12041a !important}
+nav a[style]:hover{background:#ff3d9a !important;color:#12041a !important}
+button[id$="-unload"]:not(:disabled):hover{background:#ff3d9a !important}
+button[id$="-unload"]:not(:disabled):hover svg{fill:#12041a}
+button[id$="-load"]:hover{background:#3a1a4d !important}
+#shelf button:hover{background:#3a1a4d !important}
+.toolbtn:not([aria-pressed="true"]):hover{background:#5a2a73}
+/* bigger hit area for dogs */
+.dogbtn::before{content:'';position:absolute;left:-12px;right:-12px;top:-6px;bottom:-10px}
 @media (max-width:719px){
   #herobody{padding-right:36px !important}
   #tools{top:12px;right:12px;transform:none;width:auto;flex-direction:row}
@@ -73,7 +83,7 @@ button:disabled{cursor:default}
 <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
 <h1 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:84px;line-height:1;color:#ff6bb5;text-shadow:5px 5px 0 #5c0b3a">Isabella D'Aniello</h1>
 <p style="margin:0;font-size:36px;line-height:1.15;color:#ffd0e8">Software Engineer in Boston</p>
-<p style="margin:0;max-width:34em;font-size:22px;color:#c9a8e0">pssst: the dogs are friendly</p>
+<p style="margin:0;max-width:34em;font-size:18px;color:#e6d6f7">pssst: the dogs are friendly</p>
 <div id="herobtns" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
 <a href="#projects" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">see my projects</a>
 <a href="resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">resume.pdf</a>
@@ -110,18 +120,18 @@ button:disabled{cursor:default}
 <h2 style="margin:0 0 8px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:#ff6bb5">Projects</h2>
 <ul style="list-style:none;margin:0;padding:0">
 <li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:3px dashed #5a2a73">
-<svg aria-hidden="true" viewBox="0 0 10 13" width="36" height="47" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#ffd0e8" d="M1 0h8v1h-8z M0 1h10v11h-10z M1 12h8v1h-8z"></path><path fill="#ff3d9a" d="M2 4h2v1h-2z M6 4h2v1h-2z M2 5h6v1h-6z M3 6h4v1h-4z M4 7h2v1h-2z"></path><path fill="#12041a" d="M1 1h1v1h-1z M8 10h1v1h-1z"></path></svg>
+<svg aria-hidden="true" viewBox="0 0 10 13" width="36" height="47" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#ffd0e8" d="M1 0h8v1h-8z M0 1h10v11h-10z M1 12h8v1h-8z"></path><path fill="#ff3d9a" d="M2 4h2v1h-2z M6 4h2v1h-2z M2 5h6v1h-6z M3 6h4v1h-4z M4 7h2v1h-2z"></path><path fill="#12041a" d="M1 2h1v1h-1z M8 10h1v1h-1z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
-<h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a href="https://github.com/bellacd2104/Concentration-Card-Game">Concentration</a></h3>
+<h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/bellacd2104/Concentration-Card-Game">Concentration</a></h3>
 <p style="margin:0 0 10px;max-width:46em;font-size:24px">A card game I wrote in Java. One of my first ever projects. Check out the code on Github.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid #ff8cc8;padding:0 10px;color:#ffd0e8">Java</span></div>
-<a href="https://github.com/bellacd2104/Concentration-Card-Game" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">play now</a>
+<a target="_blank" rel="noopener" href="https://github.com/bellacd2104/Concentration-Card-Game" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">play now</a>
 </div>
 </li>
 <li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:3px dashed #5a2a73">
 <svg aria-hidden="true" viewBox="0 0 11 13" width="36" height="43" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#e0123f" d="M5 0h1v1h-1z M4 1h3v1h-3z M3 2h5v1h-5z M3 3h5v1h-5z M2 4h7v1h-7z M1 5h9v1h-9z"></path><path fill="#ffc9a8" d="M2 6h7v1h-7z"></path><path fill="#ff8a9a" d="M4 7h3v1h-3z"></path><path fill="#ffffff" d="M1 7h3v1h-3z M7 7h3v1h-3z M1 8h9v1h-9z M2 9h7v1h-7z M3 10h5v1h-5z M4 11h3v1h-3z M5 12h1v1h-1z"></path><path fill="#12041a" d="M3 6h1v1h-1z M7 6h1v1h-1z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
-<h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a href="https://github.com/abbeyluss/gnome-trip">Gnome Trip</a></h3>
+<h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/abbeyluss/gnome-trip">Gnome Trip</a></h3>
 <p style="margin:0 0 10px;max-width:46em;font-size:24px">Hackbeanpot 2025. A playlist maker for all of your road trip tune needs. Check out the code on Github.&nbsp;</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid #ff8cc8;padding:0 10px;color:#ffd0e8">Python</span></div>
 </div>
@@ -129,7 +139,7 @@ button:disabled{cursor:default}
 <li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0 0;border-top:3px dashed #5a2a73">
 <svg aria-hidden="true" viewBox="0 0 14 12" width="42" height="36" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#c9a8e0" d="M4 0h10v1h-10z M4 1h10v1h-10z M3 2h10v2h-10z M2 4h10v2h-10z M2 6h10v1h-10z M1 7h12v4h-12z M2 11h10v1h-10z"></path><path fill="#fff4fb" d="M3 4h8v1h-8z M4 3h8v1h-8z M4 2h8v1h-8z M5 1h8v1h-8z"></path><path fill="#ff3d9a" d="M2 7h10v3h-10z"></path><path fill="#fff4fb" d="M3 7h2v1h-2z"></path><path fill="#c4146e" d="M7 8h3v1h-3z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
-<h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a href="https://github.com/emma-klekotka/Behind-the-Blush">Behind&nbsp;the Blush</a></h3>
+<h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/emma-klekotka/Behind-the-Blush">Behind&nbsp;the Blush</a></h3>
 <p style="margin:0 0 10px;max-width:46em;font-size:24px">Hackbeanpot 2026 honorable mention. An AI shopping assistant to help you make informed and environmentally friendly decisions when shopping for makeup and skincare. Check out the code on Github.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid #ff8cc8;padding:0 10px;color:#ffd0e8">TypeScript</span></div>
 </div>
@@ -180,7 +190,7 @@ button:disabled{cursor:default}
 <button type="button" id="a-play" style="min-height:44px;flex:1 1 0;min-width:0;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play</button>
 <button type="button" id="a-unload" aria-label="Unload the record from deck A" style="flex:none;width:48px;min-height:44px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;cursor:pointer;line-height:0;padding:0"><svg aria-hidden="true" viewBox="0 0 9 8" width="22" height="20" shape-rendering="crispEdges" fill="#ffd0e8"><path d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 6h9v2h-9z"></path></svg></button>
 </div>
-<label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>speed</span><span id="a-spdtxt">0%</span></span><input id="a-spd" type="range" min="-8" max="8" step="1" value="0" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
+<label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>speed</span><span id="a-spdtxt">0%</span></span><input id="a-spd" type="range" min="-10" max="10" step="1" value="0" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
 <label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>volume</span><span id="a-voltxt">80%</span></span><input id="a-vol" type="range" min="0" max="100" step="1" value="80" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
 <div id="a-meters" aria-hidden="true" style="display:flex;gap:3px"><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span></div>
 </div>
@@ -202,7 +212,7 @@ button:disabled{cursor:default}
 <button type="button" id="b-play" style="min-height:44px;flex:1 1 0;min-width:0;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play</button>
 <button type="button" id="b-unload" aria-label="Unload the record from deck B" style="flex:none;width:48px;min-height:44px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;cursor:pointer;line-height:0;padding:0"><svg aria-hidden="true" viewBox="0 0 9 8" width="22" height="20" shape-rendering="crispEdges" fill="#ffd0e8"><path d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 6h9v2h-9z"></path></svg></button>
 </div>
-<label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>speed</span><span id="b-spdtxt">0%</span></span><input id="b-spd" type="range" min="-8" max="8" step="1" value="0" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
+<label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>speed</span><span id="b-spdtxt">0%</span></span><input id="b-spd" type="range" min="-10" max="10" step="1" value="0" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
 <label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>volume</span><span id="b-voltxt">80%</span></span><input id="b-vol" type="range" min="0" max="100" step="1" value="80" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
 <div id="b-meters" aria-hidden="true" style="display:flex;gap:3px"><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span></div>
 </div>
@@ -222,8 +232,8 @@ button:disabled{cursor:default}
 <div style="padding:32px 36px;display:flex;flex-direction:column;gap:18px">
 <h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:#ff6bb5">Contact</h2>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a href="https://github.com/bellacd2104" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">github</a>
-<a href="https://www.linkedin.com/in/isabelladaniello" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">linkedin</a>
+<a target="_blank" rel="noopener" href="https://github.com/bellacd2104" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">github</a>
+<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/isabelladaniello" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">linkedin</a>
 <a href="mailto:bella.daniello@outlook.com" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">email</a>
 <a href="resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">resume.pdf</a>
 </div>
@@ -233,7 +243,7 @@ button:disabled{cursor:default}
 <footer style="display:flex;flex-direction:column;gap:14px;align-items:center">
 <div aria-hidden="true" style="width:100%;height:24px;background:repeating-conic-gradient(#ff3d9a 0% 25%,#12041a 0% 50%) 0 0/24px 24px"></div>
 <p style="margin:0;color:#c9a8e0;font-size:22px;text-align:center">© 2026 Isabella D'Aniello. Hosted on GitHub Pages.</p>
-<p style="margin:0;color:#c9a8e0;font-size:18px;text-align:center;max-width:44em">Mixer music from Pixabay: Montogoronto, DjLofi, Retro-BGM-Chan, Monume, NoCopyrightSound633, NiKneT_Art.</p>
+<p id="credits" style="margin:0;color:#c9a8e0;font-size:18px;text-align:center;max-width:44em">Mixer music from Pixabay: Montogoronto, DjLofi, Retro-BGM-Chan, Monume, NoCopyrightSound633, NiKneT_Art.</p>
 </footer>
 
 </div>
