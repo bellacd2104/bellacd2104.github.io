@@ -68,9 +68,9 @@
   var BURPS = [
     { t: '*burp*', w: 56 },
     { t: '*BURP*', w: 14 },
-    { t: '*burp!*', w: 10 },
+    { t: '*burp*', w: 10 },
     { t: '*buurp*', w: 10 },
-    { t: '*burp?*', w: 5 },
+    { t: '*burp*', w: 5 },
     { t: '*hic*', w: 5 }
   ];
   function pickBurp() {
