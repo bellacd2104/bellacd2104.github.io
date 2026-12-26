@@ -52,19 +52,22 @@
   /* ------------------------------------------------------------------ */
   /* DOGHOUSE: click to send every dog to sleep, click again to wake them */
   /* ------------------------------------------------------------------ */
-  var STAGGER = 900; /* ms between each dog heading in (or out) */
+  var WAKE_STAGGER = 500; /* ms between each dog waking up */
+  var ZZZ_DELAY = 1500;   /* ms after everyone is inside before the zzZ starts */
   var sleepMode = false;
-  var nextGo = 0;
+  var zzzAt = 0;
   var HOUSE_ART =
-    '<svg aria-hidden="true" viewBox="0 0 21 17" width="84" height="68" shape-rendering="crispEdges" style="display:block">' +
-    '<path fill="#5c0b3a" d="M9 1h3v1h-3z M7 2h7v1h-7z M5 3h11v1h-11z M3 4h15v1h-15z"/>' +
-    '<path fill="#ff3d9a" d="M9 0h3v1h-3z M7 1h2v1h-2z M12 1h2v1h-2z M5 2h2v1h-2z M14 2h2v1h-2z M3 3h2v1h-2z M16 3h2v1h-2z M1 4h2v1h-2z M18 4h2v1h-2z M0 5h21v1h-21z"/>' +
-    '<path fill="#12041a" d="M2 6h17v1h-17z"/>' +
-    '<path fill="#4a2060" d="M2 7h17v9h-17z"/>' +
-    '<path fill="#3a1a4d" d="M5 7h1v9h-1z M15 7h1v9h-1z"/>' +
-    '<path fill="#2f1245" d="M2 7h1v9h-1z M18 7h1v9h-1z"/>' +
-    '<path fill="#0b0212" d="M8 9h5v1h-5z M7 10h7v6h-7z"/>' +
-    '<path fill="#12041a" d="M2 16h17v1h-17z"/>' +
+    '<svg aria-hidden="true" viewBox="0 0 24 17" width="96" height="68" shape-rendering="crispEdges" style="display:block">' +
+    '<path fill="#ff3d9a" d="M11 0h2v1h-2z M10 1h1v1h-1z M13 1h1v1h-1z M9 2h1v1h-1z M14 2h1v1h-1z M8 3h1v1h-1z M15 3h1v1h-1z M7 4h1v1h-1z M16 4h1v1h-1z M6 5h1v1h-1z M17 5h1v1h-1z M5 6h1v1h-1z M18 6h1v1h-1z M4 7h1v1h-1z M19 7h1v1h-1z M3 8h18v1h-18z"/>' +
+    '<path fill="#5c0b3a" d="M11 1h2v1h-2z M10 2h4v1h-4z M9 3h6v1h-6z M8 4h8v1h-8z M7 5h10v1h-10z M6 6h12v1h-12z M5 7h14v1h-14z"/>' +
+    '<path fill="#7a2a3a" d="M5 1h4v6h-4z"/>' +
+    '<path fill="#a54860" d="M5 3h4v1h-4z M5 5h4v1h-4z M7 2h1v1h-1z M6 4h1v1h-1z M7 6h1v1h-1z"/>' +
+    '<path fill="#3a1a4d" d="M4 0h6v1h-6z"/>' +
+    '<path fill="#4a2060" d="M4 9h16v8h-16z"/>' +
+    '<path fill="#3a1a4d" d="M8 9h1v8h-1z M12 9h1v8h-1z"/>' +
+    '<path fill="#ffd0e8" d="M5 11h3v3h-3z"/><path fill="#4a2060" d="M6 11h1v3h-1z M5 12h3v1h-3z"/>' +
+    '<path fill="#0b0212" d="M15 11h3v1h-3z M14 12h5v5h-5z"/>' +
+    '<path fill="#ff3d9a" d="M14 11h1v1h-1z M18 11h1v1h-1z M13 12h1v5h-1z M19 12h1v5h-1z"/>' +
     '</svg>';
   var Z_ART = '<svg aria-hidden="true" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M0 0h5v1h-5z M3 1h1v1h-1z M2 2h1v1h-1z M1 3h1v1h-1z M0 4h5v1h-5z"/></svg>';
   var house = document.createElement('button');
@@ -80,14 +83,21 @@
   house.addEventListener('click', function () {
     sleepMode = !sleepMode;
     var now = Date.now();
+    zzzAt = 0;
     if (sleepMode) {
-      nextGo = now;
-    } else {
-      var k = 0;
+      /* every free dog turns toward the house right now */
+      var m = measure();
       for (var i = 0; i < dogs.length; i++) {
         var d = dogs[i];
-        if (d.state === 'asleep') { d.wakeAt = now + k * STAGGER; k++; }
-        else if (d.state === 'home') { d.state = 'walk'; }
+        if (d.state === 'walk' && d.n < 3 && d.f === 0) { d.state = 'home'; d.dir = m.door > d.x ? 1 : -1; }
+      }
+    } else {
+      house.classList.remove('sleeping'); /* zzZ stops right away */
+      var k = 0;
+      for (var j = 0; j < dogs.length; j++) {
+        var e = dogs[j];
+        if (e.state === 'asleep') { e.wakeAt = now + k * WAKE_STAGGER; k++; }
+        else if (e.state === 'home' || e.state === 'enter') { e.state = 'walk'; e.op = 1; }
       }
     }
     updateHouse();
@@ -177,7 +187,7 @@
 
   function makeDog(i, s) {
     var d = {
-      id: i, x: s.x, dir: s.dir, n: 0, f: 0, fr: 0, puff: 0, mode: null,
+      id: i, x: s.x, dir: s.dir, n: 0, f: 0, fr: 0, op: 1, puff: 0, mode: null,
       cols: [], state: 'walk', t: 0, boneStage: 0, key: '', bonesShown: false, bubbleShown: false
     };
     var el = document.createElement('div');
@@ -267,7 +277,7 @@
 
   function onDogClick(d) {
     var floating = d.n >= 3 || d.f > 0;
-    if (tool !== 'cursor' && (d.state === 'home' || d.state === 'leave' || d.state === 'asleep')) return;
+    if (tool !== 'cursor' && (d.state === 'home' || d.state === 'enter' || d.state === 'exit' || d.state === 'asleep')) return;
     if (tool === 'cursor') {
       tie(d);
     } else if (tool === 'hand') {
@@ -331,8 +341,9 @@
     d.pEye.setAttribute('d', sp.eye);
     d.pNose.setAttribute('d', sp.nose);
     d.fxEl.style.transform = 'none';
-    d.el.style.zIndex = (d.state === 'home' || d.state === 'leave') ? 1 : 3;
-    d.btn.style.visibility = d.state === 'asleep' ? 'hidden' : '';
+    d.el.style.zIndex = 3;
+    d.el.style.opacity = d.op < 1 ? d.op.toFixed(2) : '';
+    d.el.style.visibility = d.state === 'asleep' ? 'hidden' : '';
     syncBalloons(d);
 
     /* bone and bubble sit in front of the dog's face */
@@ -345,7 +356,7 @@
     }
     if (d.state === 'burp') {
       d.bubbleEl.style.display = 'block';
-      d.bubbleEl.style.left = (d.dir > 0 ? 18 : -22) + 'px';
+      d.bubbleEl.style.left = (d.dir > 0 ? 22 : -14) + 'px';
       d.bubbleEl.className = 'bubble ' + (d.dir > 0 ? 'tailL' : 'tailR');
     }
   }
@@ -365,12 +376,9 @@
     if (zr.width > 0 && br.width > 0) edge = Math.min(90, Math.max(5, (br.right - zr.left) / zr.width * 100));
     var fs = Math.min(1, 36 / Math.max(60, zone.clientHeight - 94));
     var hr = house.getBoundingClientRect();
-    var door = 6, clear = 14;
-    if (zr.width > 0 && hr.width > 0) {
-      door = (hr.left - zr.left + hr.width / 2 - 31.5) / zr.width * 100;
-      clear = (hr.left - zr.left + hr.width * 19 / 21) / zr.width * 100;
-    }
-    return { edge: edge, fs: fs, door: door, clear: clear };
+    var door = 6;
+    if (zr.width > 0 && hr.width > 0) door = (hr.left - zr.left + hr.width * 66 / 96 - 31.5) / zr.width * 100;
+    return { edge: edge, fs: fs, door: door };
   }
 
   function step(d, m) {
@@ -378,11 +386,10 @@
 
     if (d.n >= 3) {
       /* floating up: stuck under the buttons or free along the top */
-      if (d.state !== 'walk') { d.state = 'walk'; hideBubble(d); hideBone(d); }
+      if (d.state !== 'walk') { d.state = 'walk'; d.op = 1; hideBubble(d); hideBone(d); }
       if (!d.mode) d.mode = d.x < m.edge ? 'stuck' : 'top';
       if (!reduce) {
         d.x += d.dir * 0.15;
-        if (d.mode === 'stuck' && Math.random() < 0.01) d.dir = -d.dir;
         if (d.x < 2) { d.x = 2; d.dir = 1; }
         if (d.mode === 'stuck' && d.x >= m.edge) d.mode = 'top';
         if (d.x > 90) { d.x = 90; d.dir = -1; }
@@ -396,23 +403,27 @@
       d.f = reduce ? 0 : Math.max(0, d.f - rate);
       d.fr = 0;
     } else if (d.state === 'home') {
-      /* walking behind the doghouse */
+      /* walking to the door */
       if (!sleepMode) { d.state = 'walk'; }
-      else if (reduce || Math.abs(m.door - d.x) <= 0.7) {
-        d.x = m.door; d.fr = 0; d.hover = false; d.state = 'asleep';
+      else if (reduce || Math.abs(m.door - d.x) <= 0.9) {
+        d.x = m.door; d.fr = 0; d.hover = false; d.state = 'enter'; d.t = 3;
+        if (reduce) { d.op = 0; d.state = 'asleep'; }
       } else {
         d.dir = m.door > d.x ? 1 : -1;
-        d.x += d.dir * 0.7;
+        d.x += d.dir * 0.9;
         d.fr = 1 - d.fr;
       }
+    } else if (d.state === 'enter') {
+      /* fade into the door */
+      d.fr = 0; d.t -= 1; d.op = Math.max(0, d.t / 3);
+      if (d.t <= 0) { d.state = 'asleep'; d.op = 0; }
     } else if (d.state === 'asleep') {
-      d.fr = 0;
-      if (!sleepMode && Date.now() >= d.wakeAt) { d.state = 'leave'; d.dir = 1; }
-    } else if (d.state === 'leave') {
-      /* walking out from behind the doghouse */
-      d.dir = 1;
-      if (reduce) { d.x = m.clear; } else { d.x += 0.7; d.fr = 1 - d.fr; }
-      if (d.x >= m.clear) d.state = 'walk';
+      d.fr = 0; d.op = 0;
+      if (!sleepMode && Date.now() >= d.wakeAt) { d.state = 'exit'; d.t = 3; d.dir = 1; }
+    } else if (d.state === 'exit') {
+      /* fade back out of the door */
+      d.fr = 0; d.t -= 1; d.op = 1 - Math.max(0, d.t) / 3;
+      if (d.t <= 0) { d.state = 'walk'; d.op = 1; }
     } else if (d.state === 'sit') {
       d.t -= TICK;
       d.fr = 1 - d.fr; /* tail wag */
@@ -426,10 +437,10 @@
       d.t -= TICK;
       d.fr = 0;
       if (d.t <= 0) { d.state = 'walk'; hideBubble(d); }
-    } else if (sleepMode && d.state === 'walk' && Date.now() >= nextGo) {
-      /* time for this dog to head to the doghouse (one at a time) */
+    } else if (sleepMode && d.state === 'walk') {
+      /* a dog that was busy (sitting, eating) heads to the doghouse now */
       d.state = 'home';
-      nextGo = Date.now() + STAGGER;
+      d.dir = m.door > d.x ? 1 : -1;
     } else if (d.hover && tool !== 'cursor') {
       /* hold still while the pointer is over the dog with the hand or bone */
       d.fr = 0;
@@ -454,9 +465,18 @@
 
   setInterval(function () {
     var m = measure();
-    var anyAsleep = false;
-    for (var j = 0; j < dogs.length; j++) { step(dogs[j], m); if (dogs[j].state === 'asleep') anyAsleep = true; }
-    house.classList.toggle('sleeping', anyAsleep);
+    var anyAsleep = false, someGoing = false;
+    for (var j = 0; j < dogs.length; j++) {
+      step(dogs[j], m);
+      var st = dogs[j].state;
+      if (st === 'asleep') anyAsleep = true;
+      if (st === 'home' || st === 'enter') someGoing = true;
+    }
+    /* zzZ starts a moment after everyone is inside, and stops the instant the dogs are woken */
+    var ready = sleepMode && anyAsleep && !someGoing;
+    var now = Date.now();
+    if (ready) { if (!zzzAt) zzzAt = now; } else { zzzAt = 0; }
+    house.classList.toggle('sleeping', ready && now - zzzAt >= ZZZ_DELAY);
   }, TICK);
 
   /* ------------------------------------------------------------------ */
