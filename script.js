@@ -63,6 +63,7 @@
   var SIT_MS = 2400;
   var EAT_MS = 2200;
   var BURP_MS = 1800;
+  var BURP_CHANCE = 0.4; /* chance a dog burps after finishing a bone (0 to 1) */
 
   /* Each dog says one of these after eating. Mostly plain, sometimes not. */
   var BURPS = [
@@ -160,6 +161,8 @@
     var pp = PAL[i % PAL.length], NS = 'http://www.w3.org/2000/svg';
     function mk(fill) { var e = document.createElementNS(NS, 'path'); e.setAttribute('fill', fill); d.svg.appendChild(e); return e; }
     d.pBody = mk(pp.body); d.pEar = mk(pp.ear); d.pBand = mk(pp.band); d.pEye = mk(pp.eye); d.pNose = mk(pp.nose);
+    d.btn.addEventListener('mouseenter', function () { d.hover = true; });
+    d.btn.addEventListener('mouseleave', function () { d.hover = false; });
     d.btn.addEventListener('click', function () { onDogClick(d); });
     zone.appendChild(el);
     return d;
@@ -349,11 +352,14 @@
       d.t -= TICK;
       d.fr = 1 - d.fr; /* chomp */
       d.boneStage = Math.min(2, Math.floor((1 - d.t / EAT_MS) * 3));
-      if (d.t <= 0) startBurp(d);
+      if (d.t <= 0) { if (Math.random() < BURP_CHANCE) startBurp(d); else d.state = 'walk'; }
     } else if (d.state === 'burp') {
       d.t -= TICK;
       d.fr = 0;
       if (d.t <= 0) { d.state = 'walk'; hideBubble(d); }
+    } else if (d.hover && tool !== 'cursor') {
+      /* hold still while the pointer is over the dog with the hand or bone */
+      d.fr = 0;
     } else if (!reduce) {
       d.x += d.dir * 0.7;
       if (d.x < 2) { d.x = 2; d.dir = 1; }
@@ -381,14 +387,30 @@
   /* ------------------------------------------------------------------ */
   /* DJ BOOTH                                */
   /* ------------------------------------------------------------------ */
-  var REC = [
-    { id: 1, name: 'track 01', song: 'A Night Full of Stars', src: 'audio/track01.mp3', c: '#ff3b3b' },
-    { id: 2, name: 'track 02', song: 'Pixel Dreams', src: 'audio/track02.mp3', c: '#ff8a3d' },
-    { id: 3, name: 'track 03', song: 'Retro BGM', src: 'audio/track03.mp3', c: '#ffd23d' },
-    { id: 4, name: 'track 04', song: 'Retro Arcade Game Music 2', src: 'audio/track04.mp3', c: '#5cff7a' },
-    { id: 5, name: 'track 05', song: 'Arcade Beat', src: 'audio/track05.mp3', c: '#4d8bff' },
-    { id: 6, name: 'track 06', song: 'Retro 8-bit Happy Videogame Music', src: 'audio/track06.mp3', c: '#c13bff' }
+  /* ================================================================== */
+  /* TRACK LIST: edit this list to change the songs.                     */
+  /*   song:   name shown on the deck                                    */
+  /*   artist: shown in the footer credit                                */
+  /*   file:   path to the mp3 in the audio folder                       */
+  /*   color:  record color on the shelf                                 */
+  /* ================================================================== */
+  var TRACKS = [
+    { song: 'A Night Full of Stars', artist: 'Montogoronto', file: 'audio/track01.mp3', color: '#ff3b3b' },
+    { song: 'Pixel Dreams', artist: 'DjLofi', file: 'audio/track02.mp3', color: '#ff8a3d' },
+    { song: 'Retro BGM', artist: 'Retro-BGM-Chan', file: 'audio/track03.mp3', color: '#ffd23d' },
+    { song: 'Retro Arcade Game Music 2', artist: 'Monume', file: 'audio/track04.mp3', color: '#5cff7a' },
+    { song: 'Arcade Beat', artist: 'NoCopyrightSound633', file: 'audio/track05.mp3', color: '#4d8bff' },
+    { song: 'Retro 8-bit Happy Videogame Music', artist: 'NiKneT_Art', file: 'audio/track06.mp3', color: '#c13bff' }
   ];
+  var REC = TRACKS.map(function (t, i) {
+    return { id: i + 1, name: 'track 0' + (i + 1), song: t.song, src: t.file, c: t.color };
+  });
+  var creditsEl = document.getElementById('credits');
+  if (creditsEl) {
+    var seen = [];
+    TRACKS.forEach(function (t) { if (t.artist && seen.indexOf(t.artist) < 0) seen.push(t.artist); });
+    creditsEl.textContent = 'Mixer music from Pixabay: ' + seen.join(', ') + '.';
+  }
   var DISC = 'M5 0h6v1h-6z M3 1h10v1h-10z M2 2h12v1h-12z M1 3h14v2h-14z M0 5h16v6h-16z M1 11h14v2h-14z M2 13h12v1h-12z M3 14h10v1h-10z M5 15h6v1h-6z';
 
   var S = { sel: 0, fade: 50, ov: '', a: { rec: 0, play: false, vol: 80, spd: 0, wait: false }, b: { rec: 0, play: false, vol: 80, spd: 0, wait: false } };
@@ -478,7 +500,7 @@
     b.setAttribute('aria-label', 'Select ' + r.name);
     b.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;width:88px;padding:6px 4px 4px;background:#1d0a2b;border:3px solid #5a2a73;color:#f6e9ff;font-family:VT323,monospace;font-size:21px;line-height:1.1;cursor:pointer';
     b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges"><path fill="#0b0212" d="' + DISC + '"/><path fill="#5a2a73" d="M7 13h2v2h-2z"/><path fill="#ffffff" d="M7 1h2v2h-2z"/><path fill="' + r.c + '" d="M6 5h4v1h-4z M5 6h6v4h-6z M6 10h4v1h-4z"/><path fill="#0b0212" d="M7 7h2v2h-2z"/></svg><span>' + r.name + '</span>';
-    b.addEventListener('click', function () { S.sel = r.id; renderShelf(); });
+    b.addEventListener('click', function () { S.sel = S.sel === r.id ? 0 : r.id; renderShelf(); });
     b.addEventListener('dragstart', function (e) {
       if (e.dataTransfer) { e.dataTransfer.setData('text/plain', String(r.id)); e.dataTransfer.effectAllowed = 'move'; }
       setTimeout(function () { S.sel = r.id; renderShelf(); }, 0);
