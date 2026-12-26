@@ -1,7 +1,5 @@
 # Isabella D'Aniello portfolio
 
-Plain HTML, CSS and JavaScript. No build step, no libraries.
-
 ## Files
 
 - `index.html`: the page (all the content and styles)
@@ -16,13 +14,6 @@ All project and profile links are filled in:
 - Gnome Trip: `github.com/abbeyluss/gnome-trip`
 - Behind the Blush: `github.com/emma-klekotka/Behind-the-Blush`
 - Contact GitHub button: `github.com/bellacd2104`
-
-## Put it on GitHub Pages
-
-1. On github.com, click New repository. Name it `bellacd2104.github.io` (this gives the shortest address). Set it to Public.
-2. Click "uploading an existing file" and drag in `index.html`, `script.js` and `resume.pdf`. Commit.
-3. Go to Settings, then Pages. Under "Build and deployment", set Source to "Deploy from a branch", Branch to `main`, folder `/ (root)`. Save.
-4. Wait a minute or two. Your site will be at `https://bellacd2104.github.io`.
 
 ## Known limits
 
