@@ -63,16 +63,13 @@
   var SIT_MS = 2400;
   var EAT_MS = 2200;
   var BURP_MS = 1800;
-  var BURP_CHANCE = 0.4; /* chance a dog burps after finishing a bone (0 to 1) */
+  var BURP_CHANCE = 0.5; /* chance a dog burps after finishing a bone (0 to 1) */
 
-  /* Each dog says one of these after eating. Mostly plain, sometimes not. */
+  /* Each dog says one of these after eating, sometimes */
   var BURPS = [
-    { t: '*burp*', w: 56 },
-    { t: '*BURP*', w: 14 },
-    { t: '*burp*', w: 10 },
-    { t: '*buurp*', w: 10 },
-    { t: '*burp*', w: 5 },
-    { t: '*hic*', w: 5 }
+    { t: '*burp*', w: 60 },
+    { t: '*BURP*', w: 20 },
+    { t: '*buurp*', w: 20 }
   ];
   function pickBurp() {
     var total = 0, i;
