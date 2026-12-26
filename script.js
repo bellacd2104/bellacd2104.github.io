@@ -379,19 +379,46 @@
   }, TICK);
 
   /* ------------------------------------------------------------------ */
-  /* DJ BOOTH (visual only: no audio yet)                                */
+  /* DJ BOOTH                                */
   /* ------------------------------------------------------------------ */
   var REC = [
-    { id: 1, name: 'track 01', c: '#ff3b3b' },
-    { id: 2, name: 'track 02', c: '#ff8a3d' },
-    { id: 3, name: 'track 03', c: '#ffd23d' },
-    { id: 4, name: 'track 04', c: '#5cff7a' },
-    { id: 5, name: 'track 05', c: '#4d8bff' },
-    { id: 6, name: 'track 06', c: '#c13bff' }
+    { id: 1, name: 'track 01', song: 'A Night Full of Stars', src: 'audio/track01.mp3', c: '#ff3b3b' },
+    { id: 2, name: 'track 02', song: 'Pixel Dreams', src: 'audio/track02.mp3', c: '#ff8a3d' },
+    { id: 3, name: 'track 03', song: 'Retro BGM', src: 'audio/track03.mp3', c: '#ffd23d' },
+    { id: 4, name: 'track 04', song: 'Retro Arcade Game Music 2', src: 'audio/track04.mp3', c: '#5cff7a' },
+    { id: 5, name: 'track 05', song: 'Arcade Beat', src: 'audio/track05.mp3', c: '#4d8bff' },
+    { id: 6, name: 'track 06', song: 'Retro 8-bit Happy Videogame Music', src: 'audio/track06.mp3', c: '#c13bff' }
   ];
   var DISC = 'M5 0h6v1h-6z M3 1h10v1h-10z M2 2h12v1h-12z M1 3h14v2h-14z M0 5h16v6h-16z M1 11h14v2h-14z M2 13h12v1h-12z M3 14h10v1h-10z M5 15h6v1h-6z';
 
-  var S = { sel: 0, fade: 50, ov: '', a: { rec: 0, play: false, vol: 80, spd: 0 }, b: { rec: 0, play: false, vol: 80, spd: 0 } };
+  var S = { sel: 0, fade: 50, ov: '', a: { rec: 0, play: false, vol: 80, spd: 0, wait: false }, b: { rec: 0, play: false, vol: 80, spd: 0, wait: false } };
+
+  var AUD = {};
+  ['a', 'b'].forEach(function (k) {
+    var au = new Audio();
+    au.preload = 'none';
+    try { au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false; } catch (e) {}
+    au.addEventListener('waiting', function () { S[k].wait = true; renderDeck(k); });
+    au.addEventListener('playing', function () { S[k].wait = false; renderDeck(k); });
+    au.addEventListener('canplay', function () { S[k].wait = false; renderDeck(k); });
+    au.addEventListener('ended', function () { S[k].play = false; S[k].wait = false; au.currentTime = 0; renderDeck(k); });
+    au.addEventListener('error', function () { if (S[k].rec) { S[k].play = false; S[k].wait = false; S[k].err = true; renderDeck(k); } });
+    AUD[k] = au;
+  });
+  function syncAudio(k) {
+    var au = AUD[k], D = S[k], rec = recById(D.rec);
+    if (!rec) { au.pause(); if (au.getAttribute('src')) { au.removeAttribute('src'); au.load(); } return; }
+    var want = new URL(rec.src, location.href).href;
+    if (au.src !== want) { au.src = rec.src; D.err = false; }
+    au.volume = Math.max(0, Math.min(1, (D.vol / 100) * gain(k)));
+    au.playbackRate = Math.max(0.5, Math.min(2, 1 + D.spd / 100));
+    if (D.play && au.paused) {
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { D.play = false; D.wait = false; renderDeck(k); });
+    } else if (!D.play && !au.paused) {
+      au.pause();
+    }
+  }
 
   function $(id) { return document.getElementById(id); }
   function recById(id) { for (var i = 0; i < REC.length; i++) if (REC[i].id === id) return REC[i]; return null; }
@@ -403,7 +430,7 @@
     var D = S[k];
     var rec = recById(D.rec);
     var playing = D.play && !!rec;
-    $(k + '-title').textContent = rec ? rec.name : 'empty: load a record';
+    $(k + '-title').textContent = rec ? (D.err ? 'cannot load ' + rec.name : (D.wait && D.play ? 'loading...' : rec.song)) : 'empty: load a record';
     $(k + '-label').setAttribute('fill', rec ? rec.c : '#3a1a4d');
     var platter = $(k + '-platter');
     platter.className = playing ? 'spin' : '';
@@ -422,6 +449,7 @@
     var ms = $(k + '-meters').children;
     for (var i = 0; i < ms.length; i++) ms[i].style.background = i < lit ? ACC : '#3a1a4d';
     $('deck-' + k).style.borderColor = S.ov === k ? '#ffffff' : '#5a2a73';
+    syncAudio(k);
   }
   function renderShelf() {
     var btns = $('shelf').children;
@@ -437,6 +465,8 @@
   function loadRec(k, id) {
     S[k].rec = id;
     S[k].play = false;
+    S[k].err = false;
+    S[k].wait = false;
     renderDeck(k);
   }
 
@@ -460,7 +490,7 @@
   ['a', 'b'].forEach(function (k) {
     $(k + '-load').addEventListener('click', function () { if (S.sel) loadRec(k, S.sel); });
     $(k + '-play').addEventListener('click', function () { if (S[k].rec) { S[k].play = !S[k].play; renderDeck(k); } });
-    $(k + '-unload').addEventListener('click', function () { S[k].rec = 0; S[k].play = false; renderDeck(k); });
+    $(k + '-unload').addEventListener('click', function () { S[k].rec = 0; S[k].play = false; S[k].wait = false; S[k].err = false; renderDeck(k); });
     $(k + '-spd').addEventListener('input', function (e) { S[k].spd = Number(e.target.value); renderDeck(k); });
     $(k + '-vol').addEventListener('input', function (e) { S[k].vol = Number(e.target.value); renderDeck(k); });
     var deck = $('deck-' + k);
