@@ -58,16 +58,16 @@
   var zzzAt = 0;
   var HOUSE_ART =
     '<svg aria-hidden="true" viewBox="0 0 24 17" width="96" height="68" shape-rendering="crispEdges" style="display:block">' +
-    '<path fill="#ff3d9a" d="M11 0h2v1h-2z M10 1h1v1h-1z M13 1h1v1h-1z M9 2h1v1h-1z M14 2h1v1h-1z M8 3h1v1h-1z M15 3h1v1h-1z M7 4h1v1h-1z M16 4h1v1h-1z M6 5h1v1h-1z M17 5h1v1h-1z M5 6h1v1h-1z M18 6h1v1h-1z M4 7h1v1h-1z M19 7h1v1h-1z M3 8h18v1h-18z"/>' +
-    '<path fill="#5c0b3a" d="M11 1h2v1h-2z M10 2h4v1h-4z M9 3h6v1h-6z M8 4h8v1h-8z M7 5h10v1h-10z M6 6h12v1h-12z M5 7h14v1h-14z"/>' +
-    '<path fill="#7a2a3a" d="M5 1h4v6h-4z"/>' +
-    '<path fill="#a54860" d="M5 3h4v1h-4z M5 5h4v1h-4z M7 2h1v1h-1z M6 4h1v1h-1z M7 6h1v1h-1z"/>' +
-    '<path fill="#3a1a4d" d="M4 0h6v1h-6z"/>' +
-    '<path fill="#4a2060" d="M4 9h16v8h-16z"/>' +
-    '<path fill="#3a1a4d" d="M8 9h1v8h-1z M12 9h1v8h-1z"/>' +
-    '<path fill="#ffd0e8" d="M5 11h3v3h-3z"/><path fill="#4a2060" d="M6 11h1v3h-1z M5 12h3v1h-3z"/>' +
-    '<path fill="#0b0212" d="M15 11h3v1h-3z M14 12h5v5h-5z"/>' +
-    '<path fill="#ff3d9a" d="M14 11h1v1h-1z M18 11h1v1h-1z M13 12h1v5h-1z M19 12h1v5h-1z"/>' +
+    '<path fill="#ff3fa4" d="M6 2h10v1h-10z M5 3h1v1h-1z M4 4h1v1h-1z M3 5h1v1h-1z M2 6h1v1h-1z M1 7h1v1h-1z"/>' +
+    '<path fill="#c42a72" d="M5 4h9v1h-9z M4 5h9v1h-9z M3 6h9v1h-9z M2 7h9v1h-9z"/>' +
+    '<path fill="#ff7bbd" d="M6 3h9v1h-9z"/>' +
+    '<path fill="#ffe0f2" d="M16 2h2v1h-2z M15 3h4v1h-4z M14 4h2v1h-2z M18 4h2v1h-2z M13 5h2v1h-2z M19 5h2v1h-2z M12 6h2v1h-2z M20 6h2v1h-2z M11 7h2v1h-2z M21 7h2v1h-2z M1 8h11v1h-11z M22 8h2v1h-2z M10 9h14v1h-14z"/>' +
+    '<path fill="#8a5bb8" d="M16 4h2v1h-2z M15 5h4v1h-4z M14 6h6v1h-6z M13 7h8v1h-8z M12 8h10v1h-10z M13 10h1v1h-1z M20 10h1v1h-1z"/>' +
+    '<path fill="#5b3585" d="M11 10h2v1h-2z M21 10h2v1h-2z M11 11h2v1h-2z M21 11h2v1h-2z M11 12h2v1h-2z M21 12h2v1h-2z M11 13h2v1h-2z M21 13h2v1h-2z M11 14h2v1h-2z M21 14h2v1h-2z M11 15h2v1h-2z M21 15h2v1h-2z M11 16h2v1h-2z M21 16h2v1h-2z"/>' +
+    '<path fill="#6a3a96" d="M3 9h7v1h-7z M3 11h7v1h-7z M3 13h7v1h-7z M3 15h7v1h-7z"/>' +
+    '<path fill="#4a2670" d="M2 9h1v1h-1z M2 10h9v1h-9z M2 11h1v1h-1z M10 11h1v1h-1z M2 12h9v1h-9z M2 13h1v1h-1z M10 13h1v1h-1z M2 14h9v1h-9z M2 15h1v1h-1z M10 15h1v1h-1z M2 16h9v1h-9z"/>' +
+    '<path fill="#12041a" d="M14 11h6v1h-6z M14 12h6v1h-6z M14 13h6v1h-6z M14 14h6v1h-6z M14 15h6v1h-6z M14 16h6v1h-6z"/>' +
+    '<path fill="#ff3fa4" d="M14 10h6v1h-6z M13 11h1v1h-1z M20 11h1v1h-1z M13 12h1v1h-1z M20 12h1v1h-1z M13 13h1v1h-1z M20 13h1v1h-1z M13 14h1v1h-1z M20 14h1v1h-1z M13 15h1v1h-1z M20 15h1v1h-1z M13 16h1v1h-1z M20 16h1v1h-1z"/>' +
     '</svg>';
   var Z_ART = '<svg aria-hidden="true" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M0 0h5v1h-5z M3 1h1v1h-1z M2 2h1v1h-1z M1 3h1v1h-1z M0 4h5v1h-5z"/></svg>';
   var house = document.createElement('button');
