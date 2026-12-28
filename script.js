@@ -56,6 +56,7 @@
   var ZZZ_DELAY = 1500;   /* ms after everyone is inside before the zzZ starts */
   var sleepMode = false;
   var zzzAt = 0;
+  var doorPx = 0, zoneW = 1; /* x of the door's right edge, zone width (px) */
   var HOUSE_ART =
     '<svg aria-hidden="true" viewBox="0 0 24 17" width="96" height="68" shape-rendering="crispEdges" style="display:block">' +
     '<path fill="#ff3fa4" d="M6 2h10v1h-10z M5 3h1v1h-1z M4 4h1v1h-1z M3 5h1v1h-1z M2 6h1v1h-1z M1 7h1v1h-1z"/>' +
@@ -343,6 +344,10 @@
     d.fxEl.style.transform = 'none';
     d.el.style.zIndex = 3;
     d.el.style.opacity = d.op < 1 ? d.op.toFixed(2) : '';
+    if (d.state === 'enter' || d.state === 'exit') {
+      var cut = Math.max(0, Math.min(64, doorPx - d.x / 100 * zoneW));
+      d.el.style.clipPath = 'inset(0 0 0 ' + cut.toFixed(1) + 'px)';
+    } else if (d.el.style.clipPath) d.el.style.clipPath = '';
     d.el.style.visibility = d.state === 'asleep' ? 'hidden' : '';
     syncBalloons(d);
 
@@ -377,8 +382,12 @@
     var fs = Math.min(1, 36 / Math.max(60, zone.clientHeight - 94));
     var hr = house.getBoundingClientRect();
     var door = 6;
-    if (zr.width > 0 && hr.width > 0) door = (hr.left - zr.left + hr.width * 66 / 96 - 31.5) / zr.width * 100;
-    return { edge: edge, fs: fs, door: door };
+    if (zr.width > 0 && hr.width > 0) {
+      doorPx = hr.left - zr.left + hr.width * 20 / 24; /* right edge of the doorway */
+      zoneW = zr.width;
+      door = doorPx / zr.width * 100;
+    }
+    return { edge: edge, fs: fs, door: door, dw: 64 / Math.max(1, zr.width) * 100 };
   }
 
   function step(d, m) {
@@ -406,24 +415,24 @@
       /* walking to the door */
       if (!sleepMode) { d.state = 'walk'; }
       else if (reduce || Math.abs(m.door - d.x) <= 0.9) {
-        d.x = m.door; d.fr = 0; d.hover = false; d.state = 'enter'; d.t = 3;
-        if (reduce) { d.op = 0; d.state = 'asleep'; }
+        d.x = m.door; d.fr = 0; d.hover = false; d.dir = -1; d.state = 'enter';
+        if (reduce) d.state = 'asleep';
       } else {
         d.dir = m.door > d.x ? 1 : -1;
         d.x += d.dir * 0.9;
         d.fr = 1 - d.fr;
       }
     } else if (d.state === 'enter') {
-      /* fade into the door */
-      d.fr = 0; d.t -= 1; d.op = Math.max(0, d.t / 3);
-      if (d.t <= 0) { d.state = 'asleep'; d.op = 0; }
+      /* walk left into the doorway; the render clips the dog at the door edge */
+      d.dir = -1; d.fr = 1 - d.fr; d.x -= 0.9;
+      if (d.x <= m.door - m.dw) d.state = 'asleep';
     } else if (d.state === 'asleep') {
-      d.fr = 0; d.op = 0;
-      if (!sleepMode && Date.now() >= d.wakeAt) { d.state = 'exit'; d.t = 3; d.dir = 1; }
+      d.fr = 0;
+      if (!sleepMode && Date.now() >= d.wakeAt) { d.state = 'exit'; d.dir = 1; d.x = m.door - m.dw; }
     } else if (d.state === 'exit') {
-      /* fade back out of the door */
-      d.fr = 0; d.t -= 1; d.op = 1 - Math.max(0, d.t) / 3;
-      if (d.t <= 0) { d.state = 'walk'; d.op = 1; }
+      /* walk out of the doorway to the right */
+      d.dir = 1; d.fr = 1 - d.fr; d.x += 0.9;
+      if (d.x >= m.door) { d.x = m.door; d.state = 'walk'; }
     } else if (d.state === 'sit') {
       d.t -= TICK;
       d.fr = 1 - d.fr; /* tail wag */
