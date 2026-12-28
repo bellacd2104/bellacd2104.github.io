@@ -119,7 +119,7 @@
   var SIT_MS = 2400;
   var EAT_MS = 2200;
   var BURP_MS = 1800;
-  var BURP_CHANCE = 0.5; /* chance a dog burps after finishing a bone (0 to 1) */
+  var BURP_CHANCE = 0.6; /* chance a dog burps after finishing a bone (0 to 1) */
 
   /* Each dog says one of these after eating, sometimes */
   var BURPS = [
