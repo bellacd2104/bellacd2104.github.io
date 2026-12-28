@@ -52,7 +52,7 @@
   /* ------------------------------------------------------------------ */
   /* DOGHOUSE: click to send every dog to sleep, click again to wake them */
   /* ------------------------------------------------------------------ */
-  var WAKE_STAGGER = 500; /* ms between each dog waking up */
+  var WAKE_STAGGER = 1200; /* ms between each dog waking up */
   var ZZZ_DELAY = 1500;   /* ms after everyone is inside before the zzZ starts */
   var sleepMode = false;
   var zzzAt = 0;
@@ -383,7 +383,7 @@
     var hr = house.getBoundingClientRect();
     var door = 6;
     if (zr.width > 0 && hr.width > 0) {
-      doorPx = hr.left - zr.left + hr.width * 20 / 24; /* right edge of the doorway */
+      doorPx = hr.left - zr.left + hr.width * 70 / 96; /* where dogs vanish: middle of the doorway */
       zoneW = zr.width;
       door = doorPx / zr.width * 100;
     }
