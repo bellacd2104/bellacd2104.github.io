@@ -16,15 +16,46 @@
     bone: { vb: '0 0 15 6', w: 15, h: 6, d: 'M0 0h3v2h-3z M0 4h3v2h-3z M2 2h11v2h-11z M12 0h3v2h-3z M12 4h3v2h-3z', hot: [7, 3] }
   };
 
-  function cursorURL(icon, fill) {
-    var s = 3;
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + icon.vb + '" width="' + icon.w * s + '" height="' + icon.h * s + '" shape-rendering="crispEdges"><path fill="' + fill + '" d="' + icon.d + '"/></svg>';
-    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") ' + icon.hot[0] * s + ' ' + icon.hot[1] * s + ', auto';
+  function cursorURL(icon, fill, outline) {
+    var s = 3, svg, hx = icon.hot[0] * s, hy = icon.hot[1] * s;
+    if (outline) {
+      /* light theme: a 1px dark outline so white cursors stay visible */
+      var o = '', offs = [[.34, 0], [-.34, 0], [0, .34], [0, -.34]];
+      for (var q = 0; q < offs.length; q++) o += '<path transform="translate(' + offs[q][0] + ' ' + offs[q][1] + ')" d="' + icon.d + '"/>';
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ' + (icon.w + 2) + ' ' + (icon.h + 2) + '" width="' + (icon.w + 2) * s + '" height="' + (icon.h + 2) * s + '" shape-rendering="crispEdges"><g fill="' + outline + '">' + o + '</g><path fill="' + fill + '" d="' + icon.d + '"/></svg>';
+      hx += s; hy += s;
+    } else {
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + icon.vb + '" width="' + icon.w * s + '" height="' + icon.h * s + '" shape-rendering="crispEdges"><path fill="' + fill + '" d="' + icon.d + '"/></svg>';
+    }
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") ' + hx + ' ' + hy + ', auto';
   }
 
   var herobody = document.getElementById('herobody');
-  herobody.style.setProperty('--cur-hand', cursorURL(ICONS.hand, '#ffd0e8'));
-  herobody.style.setProperty('--cur-bone', cursorURL(ICONS.bone, '#ffffff'));
+  /* ---- light / dark theme switch (choice saved in localStorage) ---- */
+  var themeBtn = document.getElementById('theme');
+  var SUN = 'M5 0h1v2h-1z M5 9h1v2h-1z M0 5h2v1h-2z M9 5h2v1h-2z M3 3h5v5h-5z M1 1h1v1h-1z M9 1h1v1h-1z M1 9h1v1h-1z M9 9h1v1h-1z';
+  var MOON = 'M5 1h4v1h-4z M4 2h3v1h-3z M3 3h3v1h-3z M3 4h2v3h-2z M3 7h3v1h-3z M4 8h3v1h-3z M5 9h5v1h-5z';
+  function isLight() { return document.documentElement.getAttribute('data-theme') === 'light'; }
+  function applyCursors() {
+    var o = isLight() ? '#2a1245' : null;
+    herobody.style.setProperty('--cur-hand', cursorURL(ICONS.hand, '#ffd0e8', o));
+    herobody.style.setProperty('--cur-bone', cursorURL(ICONS.bone, '#ffffff', o));
+  }
+  function paintThemeBtn() {
+    /* the icon shows what a click switches TO */
+    themeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" fill="currentColor"><path d="' + (isLight() ? MOON : SUN) + '"/></svg>';
+    themeBtn.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  themeBtn.addEventListener('click', function () {
+    var t = isLight() ? 'dark' : 'light';
+    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    applyCursors();
+    paintThemeBtn();
+  });
+  applyCursors();
+  paintThemeBtn();
 
   var tool = 'cursor';
   var toolBtns = document.querySelectorAll('.toolbtn');
