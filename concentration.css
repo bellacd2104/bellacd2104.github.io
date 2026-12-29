@@ -1,0 +1,35 @@
+/* Concentration card game (concentration.js) */
+#concentration{flex:1 0 100%;min-width:0;border:3px solid #ff3d9a;background:var(--deep);box-shadow:6px 6px 0 var(--shadow)}
+#concentration [hidden],#concentration[hidden]{display:none}
+.cc-bar{display:flex;align-items:center;justify-content:space-between;background:#ff3d9a;color:#12041a;padding:4px 6px 4px 12px;font-family:'Press Start 2P',monospace;font-size:12px}
+.cc-close{width:32px;height:32px;padding:0;background:var(--sq);color:#12041a;border:2px solid var(--ink);font:inherit;cursor:pointer}
+.cc-body{padding:14px 16px 12px}
+.cc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
+.cc-top p,.cc-note,.cc-msg{margin:0}
+.cc-stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.cc-stats b{display:inline-block;min-width:1.6em;font-weight:400;color:var(--head)}
+.cc-restart{min-height:40px;padding:0 14px;background:#ff3d9a;color:#12041a;border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;cursor:pointer}
+.cc-restart:hover,.cc-close:hover{background:#ffd0e8}
+.cc-board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:10px}
+.cc-card{position:relative;aspect-ratio:76/110;min-width:0;padding:0;border:0;display:grid;place-items:center;font-family:'VT323',monospace;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cc-card.back{background:conic-gradient(#c8ccff 0 25%,#e37da1 0 50%,#c8ccff 0 75%,#e37da1 0)}
+.cc-card.back:hover{filter:brightness(1.12)}
+.cc-card.front{background:#facadd;cursor:default}
+.cc-card.red{color:#e00000}
+.cc-card.black{color:#000}
+.cc-card.matched{background:none;color:var(--text);cursor:default}
+.cc-rank{position:absolute;left:6px;top:4px;font-size:26px}
+.cc-suit{width:50%;margin-top:22%}
+.cc-flower{width:60%}
+.cc-end{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.cc-msg{font-size:46px;line-height:1.1;color:var(--head)}
+.cc-note{margin-top:12px;font-size:18px;color:var(--muted)}
+@media (max-width:719px){
+  #concentration{flex-basis:calc(100% + 56px);margin:0 -28px;box-shadow:none} /* use the full panel width on phones */
+  .cc-body{padding:8px}
+  .cc-top p{font-size:20px;line-height:1.15}
+  .cc-board{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .cc-card{font-size:20px}
+  .cc-rank{left:4px;top:2px;font-size:22px}
+  .cc-msg{font-size:34px}
+}
