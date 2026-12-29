@@ -56,7 +56,8 @@
   var ZZZ_DELAY = 1500;   /* ms after everyone is inside before the zzZ starts */
   var sleepMode = false;
   var zzzAt = 0;
-  var doorPx = 0, zoneW = 1; /* x of the door's right edge, zone width (px) */
+  var doorPx = 0, doorInPx = 0, zoneW = 1;
+  var ENTER_SHIFT = 6; /* px: dogs walking IN vanish this far left of the doorway middle (exit is unchanged) */ /* x of the door's right edge, zone width (px) */
   var HOUSE_ART =
     '<svg aria-hidden="true" viewBox="0 0 24 17" width="96" height="68" shape-rendering="crispEdges" style="display:block">' +
     '<path fill="#ff3fa4" d="M6 2h10v1h-10z M5 3h1v1h-1z M4 4h1v1h-1z M3 5h1v1h-1z M2 6h1v1h-1z M1 7h1v1h-1z"/>' +
@@ -90,7 +91,7 @@
       var m = measure();
       for (var i = 0; i < dogs.length; i++) {
         var d = dogs[i];
-        if (d.state === 'walk' && d.n < 3 && d.f === 0) { d.state = 'home'; d.dir = m.door > d.x ? 1 : -1; }
+        if (d.state === 'walk' && d.n < 3 && d.f === 0) { d.state = 'home'; d.dir = m.doorIn > d.x ? 1 : -1; }
       }
     } else {
       house.classList.remove('sleeping'); /* zzZ stops right away */
@@ -104,6 +105,17 @@
     updateHouse();
   });
   updateHouse();
+
+  var mobileMQ = window.matchMedia ? window.matchMedia('(max-width:719px)') : null;
+  function wakeAllNow() {
+    sleepMode = false; zzzAt = 0;
+    house.classList.remove('sleeping');
+    for (var w = 0; w < dogs.length; w++) {
+      var s = dogs[w].state;
+      if (s === 'asleep' || s === 'home' || s === 'enter') { dogs[w].state = 'walk'; dogs[w].op = 1; }
+    }
+    updateHouse();
+  }
 
   var PAL = [
     { body: '#2a2a2a', ear: '#6e6e6e', band: '#ffffff', eye: '#ffffff', nose: '#bdbdbd' },
@@ -345,7 +357,8 @@
     d.el.style.zIndex = 3;
     d.el.style.opacity = d.op < 1 ? d.op.toFixed(2) : '';
     if (d.state === 'enter' || d.state === 'exit') {
-      var cut = Math.max(0, Math.min(64, doorPx - d.x / 100 * zoneW));
+      var dp = d.state === 'enter' ? doorInPx : doorPx;
+      var cut = Math.max(0, Math.min(64, dp - d.x / 100 * zoneW));
       d.el.style.clipPath = 'inset(0 0 0 ' + cut.toFixed(1) + 'px)';
     } else if (d.el.style.clipPath) d.el.style.clipPath = '';
     d.el.style.visibility = d.state === 'asleep' ? 'hidden' : '';
@@ -381,13 +394,15 @@
     if (zr.width > 0 && br.width > 0) edge = Math.min(90, Math.max(5, (br.right - zr.left) / zr.width * 100));
     var fs = Math.min(1, 36 / Math.max(60, zone.clientHeight - 94));
     var hr = house.getBoundingClientRect();
-    var door = 6;
+    var door = 6, doorIn = 6;
     if (zr.width > 0 && hr.width > 0) {
       doorPx = hr.left - zr.left + hr.width * 70 / 96; /* where dogs vanish: middle of the doorway */
       zoneW = zr.width;
       door = doorPx / zr.width * 100;
+      doorInPx = doorPx - ENTER_SHIFT;
+      doorIn = doorInPx / zr.width * 100;
     }
-    return { edge: edge, fs: fs, door: door, dw: 64 / Math.max(1, zr.width) * 100 };
+    return { edge: edge, fs: fs, door: door, doorIn: doorIn, dw: 64 / Math.max(1, zr.width) * 100 };
   }
 
   function step(d, m) {
@@ -414,18 +429,18 @@
     } else if (d.state === 'home') {
       /* walking to the door */
       if (!sleepMode) { d.state = 'walk'; }
-      else if (reduce || Math.abs(m.door - d.x) <= 0.9) {
-        d.x = m.door; d.fr = 0; d.hover = false; d.dir = -1; d.state = 'enter';
+      else if (reduce || Math.abs(m.doorIn - d.x) <= 0.9) {
+        d.x = m.doorIn; d.fr = 0; d.hover = false; d.dir = -1; d.state = 'enter';
         if (reduce) d.state = 'asleep';
       } else {
-        d.dir = m.door > d.x ? 1 : -1;
+        d.dir = m.doorIn > d.x ? 1 : -1;
         d.x += d.dir * 0.9;
         d.fr = 1 - d.fr;
       }
     } else if (d.state === 'enter') {
       /* walk left into the doorway; the render clips the dog at the door edge */
       d.dir = -1; d.fr = 1 - d.fr; d.x -= 0.9;
-      if (d.x <= m.door - m.dw) d.state = 'asleep';
+      if (d.x <= m.doorIn - m.dw) d.state = 'asleep';
     } else if (d.state === 'asleep') {
       d.fr = 0;
       if (!sleepMode && Date.now() >= d.wakeAt) { d.state = 'exit'; d.dir = 1; d.x = m.door - m.dw; }
@@ -449,7 +464,7 @@
     } else if (sleepMode && d.state === 'walk') {
       /* a dog that was busy (sitting, eating) heads to the doghouse now */
       d.state = 'home';
-      d.dir = m.door > d.x ? 1 : -1;
+      d.dir = m.doorIn > d.x ? 1 : -1;
     } else if (d.hover && tool !== 'cursor') {
       /* hold still while the pointer is over the dog with the hand or bone */
       d.fr = 0;
@@ -474,6 +489,7 @@
 
   setInterval(function () {
     var m = measure();
+    if (sleepMode && mobileMQ && mobileMQ.matches) wakeAllNow();
     var anyAsleep = false, someGoing = false;
     for (var j = 0; j < dogs.length; j++) {
       step(dogs[j], m);
@@ -576,6 +592,7 @@
     for (var i = 0; i < ms.length; i++) ms[i].style.background = i < lit ? ACC : '#3a1a4d';
     $('deck-' + k).style.borderColor = S.ov === k ? '#ffffff' : '#5a2a73';
     syncAudio(k);
+    renderNP();
   }
   function renderShelf() {
     var btns = $('shelf').children;
@@ -590,6 +607,7 @@
 
   function loadRec(k, id) {
     S[k].rec = id;
+    S[k].played = false;
     S[k].play = false;
     S[k].err = false;
     S[k].wait = false;
@@ -615,8 +633,8 @@
 
   ['a', 'b'].forEach(function (k) {
     $(k + '-load').addEventListener('click', function () { if (S.sel) loadRec(k, S.sel); });
-    $(k + '-play').addEventListener('click', function () { if (S[k].rec) { S[k].play = !S[k].play; renderDeck(k); } });
-    $(k + '-unload').addEventListener('click', function () { S[k].rec = 0; S[k].play = false; S[k].wait = false; S[k].err = false; renderDeck(k); });
+    $(k + '-play').addEventListener('click', function () { if (S[k].rec) { S[k].play = !S[k].play; if (S[k].play) S[k].played = true; renderDeck(k); } });
+    $(k + '-unload').addEventListener('click', function () { S[k].rec = 0; S[k].played = false; S[k].play = false; S[k].wait = false; S[k].err = false; renderDeck(k); });
     $(k + '-spd').addEventListener('input', function (e) { S[k].spd = Number(e.target.value); renderDeck(k); });
     $(k + '-vol').addEventListener('input', function (e) { S[k].vol = Number(e.target.value); renderDeck(k); });
     var deck = $('deck-' + k);
@@ -632,6 +650,52 @@
     });
   });
   $('fade').addEventListener('input', function (e) { S.fade = Number(e.target.value); renderDeck('a'); renderDeck('b'); });
+
+  /* ------------------------------------------------------------------ */
+  /* NOW PLAYING BAR: shows when a record has been played and the mixer is off screen */
+  /* ------------------------------------------------------------------ */
+  var np = { el: $('np'), text: $('np-text'), btn: $('np-btn'), mixerVisible: true, last: [] };
+  function isPlaying(k) { return S[k].play && !!recById(S[k].rec); }
+  function npDecks() {
+    var out = ['a', 'b'].filter(isPlaying);
+    if (out.length) return out;
+    return ['a', 'b'].filter(function (k) { return S[k].played && !!recById(S[k].rec); });
+  }
+  function renderNP() {
+    if (!np.el) return;
+    var playing = ['a', 'b'].filter(isPlaying);
+    if (playing.length) np.last = playing;
+    var ks = npDecks();
+    var show = ks.length > 0 && !np.mixerVisible;
+    var t = ks.map(function (k) { return recById(S[k].rec).song; }).join(' X ');
+    if (np.text.textContent !== t) np.text.textContent = t;
+    np.btn.textContent = playing.length ? 'pause' : 'play';
+    np.btn.setAttribute('aria-label', playing.length ? 'Pause the mixer' : 'Play the mixer');
+    np.el.hidden = !show;
+    document.body.classList.toggle('np-on', show);
+  }
+  np.btn.addEventListener('click', function () {
+    var playing = ['a', 'b'].filter(isPlaying);
+    var ks;
+    if (playing.length) {
+      ks = playing;
+      ks.forEach(function (k) { S[k].play = false; });
+    } else {
+      ks = np.last.filter(function (k) { return !!recById(S[k].rec); });
+      if (!ks.length) ks = npDecks();
+      ks.forEach(function (k) { S[k].play = true; S[k].played = true; });
+    }
+    ks.forEach(renderDeck);
+  });
+  var mixerEl = $('mixer');
+  if (mixerEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      np.mixerVisible = es[es.length - 1].isIntersecting;
+      renderNP();
+    }).observe(mixerEl);
+  } else {
+    np.mixerVisible = false;
+  }
 
   renderAll();
 })();
