@@ -11,17 +11,25 @@
   var openBtn = document.getElementById('concentration-play');
   if (!openBtn) return;
 
-  /* ---- pixel art ---- */
+  /* ---- card art: redrawn from the original Java cards, same 76 x 110 size and colors ---- */
   var SUITS = {
-    hearts:   { color: 'red',   d: 'M1 0h2v1h-2z M4 0h2v1h-2z M0 1h7v2h-7z M1 3h5v1h-5z M2 4h3v1h-3z M3 5h1v1h-1z' },
-    diamonds: { color: 'red',   d: 'M3 0h1v1h-1z M2 1h3v1h-3z M1 2h5v1h-5z M0 3h7v1h-7z M1 4h5v1h-5z M2 5h3v1h-3z M3 6h1v1h-1z' },
-    clubs:    { color: 'black', d: 'M2 0h3v2h-3z M0 2h7v2h-7z M0 4h2v1h-2z M3 4h1v1h-1z M5 4h2v1h-2z M2 5h3v1h-3z' },
-    spades:   { color: 'black', d: 'M3 0h1v1h-1z M2 1h3v1h-3z M1 2h5v1h-5z M0 3h7v1h-7z M0 4h2v1h-2z M3 4h1v1h-1z M5 4h2v1h-2z M2 5h3v1h-3z' }
+    hearts:   { color: 'red',   d: 'M37.5 76.8L26.6 63.4C24 60 22.8 57 22.8 53.2C22.8 48.2 26 44.8 30.3 44.8C33.8 44.8 36.5 47 37.5 50.2C38.5 47 41.2 44.8 44.7 44.8C49 44.8 52.2 48.2 52.2 53.2C52.2 57 51 60 48.4 63.4z' },
+    diamonds: { color: 'red',   d: 'M39.5 43.2L52.6 60L39.5 77.2L26.4 60z' },
+    clubs:    { color: 'black', d: 'M31.2 52.3a7.3 7.3 0 1 1 14.6 0a7.3 7.3 0 1 1-14.6 0z M23 64a7.3 7.3 0 1 1 14.6 0a7.3 7.3 0 1 1-14.6 0z M39.4 64a7.3 7.3 0 1 1 14.6 0a7.3 7.3 0 1 1-14.6 0z M35.5 57h6v8h-6z M37.4 63h2.2C39.7 69 41 73 43.4 76.2H33.6C36 73 37.3 69 37.4 63z' },
+    spades:   { color: 'black', d: 'M39.5 44.3L49.4 57C51.4 59.8 52.4 62.4 52.4 65.4C52.4 69 49.8 71.5 46.6 71.5C43.8 71.5 41.6 70 40.4 67.6C40.8 71.5 42.2 74 44.2 76.2H34.8C36.8 74 38.2 71.5 38.6 67.6C37.4 70 35.2 71.5 32.4 71.5C29.2 71.5 26.6 69 26.6 65.4C26.6 62.4 27.6 59.8 29.6 57z' }
   };
-  var FLOWER = '<path fill="#f7aa45" d="M3 0h3v3h-3z M0 3h3v3h-3z M6 3h3v3h-3z M3 6h3v3h-3z M1 1h2v2h-2z M6 1h2v2h-2z M1 6h2v2h-2z M6 6h2v2h-2z"/><path fill="#fff4fb" d="M3 3h3v3h-3z"/>';
+  var BACK =
+    '<g shape-rendering="crispEdges"><rect width="76" height="110" fill="#c8ccff"/><path fill="#e37da1" d="M0 0h38v55h-38z M38 55h38v55h-38z"/></g>' +
+    '<g fill="#f7aa45"><circle cx="37.8" cy="39.6" r="8.5"/><circle cx="23.9" cy="49.6" r="8.5"/><circle cx="51.7" cy="49.6" r="8.5"/><circle cx="29.2" cy="65.8" r="8.5"/><circle cx="46.4" cy="65.8" r="8.5"/></g>' +
+    '<circle cx="37.8" cy="54.2" r="9.6" fill="none" stroke="#f7aa45" stroke-width="5"/>';
 
-  function svg(box, inner, cls) {
-    return '<svg class="' + cls + '" aria-hidden="true" viewBox="0 0 ' + box + ' ' + box + '" shape-rendering="crispEdges">' + inner + '</svg>';
+  function face(card) {
+    return '<rect width="76" height="110" fill="#facadd"/>' +
+      '<g fill="' + (card.color === 'red' ? '#ff0000' : '#000000') + '"><text x="14.5" y="27.5" text-anchor="middle">' + rankText(card.rank) + '</text>' +
+      '<path d="' + SUITS[card.suit].d + '"/></g>';
+  }
+  function svg(inner) {
+    return '<svg aria-hidden="true" viewBox="0 0 76 110">' + inner + '</svg>';
   }
   function rankText(rank) {
     return { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[rank] || String(rank);
@@ -121,20 +129,20 @@
 
   function render() {
     deck.forEach(function (c, i) {
-      var b = btns[i], face = c.isMatched ? 'matched' : (c.isFlipped ? 'front ' + c.color : 'back');
-      var key = face + c.rank + c.suit;
+      var b = btns[i], side = c.isMatched ? 'matched' : (c.isFlipped ? 'front ' + c.color : 'back');
+      var key = side + c.rank + c.suit;
       if (b.getAttribute('data-key') === key) return;
       b.setAttribute('data-key', key);
-      b.className = 'cc-card ' + face;
+      b.className = 'cc-card ' + side;
       b.setAttribute('aria-disabled', c.isMatched ? 'true' : 'false');
       if (c.isMatched) {
         b.innerHTML = 'yay!';
         b.setAttribute('aria-label', 'Card ' + (i + 1) + ', matched');
       } else if (c.isFlipped) {
-        b.innerHTML = '<span class="cc-rank">' + rankText(c.rank) + '</span>' + svg(7, '<path fill="currentColor" d="' + SUITS[c.suit].d + '"/>', 'cc-suit');
+        b.innerHTML = svg(face(c));
         b.setAttribute('aria-label', 'Card ' + (i + 1) + ', ' + rankName(c.rank) + ' of ' + c.suit);
       } else {
-        b.innerHTML = svg(9, FLOWER, 'cc-flower');
+        b.innerHTML = svg(BACK);
         b.setAttribute('aria-label', 'Card ' + (i + 1) + ', face down');
       }
     });
