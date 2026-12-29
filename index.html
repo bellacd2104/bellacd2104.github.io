@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isabella D'Aniello | Portfolio</title>
 <meta name="description" content="Portfolio of Isabella D'Aniello, Software Engineer in Boston.">
+<script>try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
 <style>
+:root{--page:#12041a;--chk1:#190626;--chk2:#12041a;--panel:#1d0a2b;--ink:#12041a;--deep:#12041a;--text:#f6e9ff;--sub:#ffd0e8;--head:#ff6bb5;--hs:#5c0b3a;--link:#ff8cc8;--linkh:#ffffff;--dash:#5a2a73;--muted:#c9a8e0;--psst:rgba(201,168,224,.42);--shadow:#000;--btnb:#ffd0e8;--sq:#ffd0e8;--seg:#3a1a4d;--focus:#ffffff;--zzz:#fff4fb}
+html[data-theme="light"]{--page:#e6d9ff;--chk1:#f0e8ff;--chk2:#e6d9ff;--panel:#f9f5ff;--ink:#2a1245;--deep:#ffffff;--text:#2a1245;--sub:#6a4a96;--head:#b3166f;--hs:#e3c4f2;--link:#a0146a;--linkh:#2a1245;--dash:#c1a6e6;--muted:#6a4a96;--psst:rgba(106,74,150,.65);--shadow:#2a1245;--btnb:#2a1245;--sq:#ffffff;--seg:#d3c2f0;--focus:#2a1245;--zzz:#7b3fb0}
+.dk{--page:#12041a;--chk1:#190626;--chk2:#12041a;--panel:#1d0a2b;--ink:#12041a;--deep:#12041a;--text:#f6e9ff;--sub:#ffd0e8;--head:#ff6bb5;--hs:#5c0b3a;--link:#ff8cc8;--linkh:#ffffff;--dash:#5a2a73;--muted:#c9a8e0;--psst:rgba(201,168,224,.42);--shadow:#000;--btnb:#ffd0e8;--sq:#ffd0e8;--seg:#3a1a4d;--focus:#ffffff;--zzz:#fff4fb;color:#f6e9ff}
+#theme:hover{background:#ff3d9a !important;color:var(--ink) !important}
+html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone,html[data-theme="light"] .puff{filter:drop-shadow(1px 0 0 #2a1245) drop-shadow(-1px 0 0 #2a1245) drop-shadow(0 1px 0 #2a1245) drop-shadow(0 -1px 0 #2a1245)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:#12041a}
+body{margin:0;background:var(--page)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-a{color:#ff8cc8}a:hover{color:#ffffff}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffffff;outline-offset:4px}
+a{color:var(--link)}a:hover{color:var(--linkh)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 button:disabled{cursor:default}
 .spin{animation-name:spin;animation-timing-function:steps(12);animation-iteration-count:infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -29,22 +35,22 @@ button:disabled{cursor:default}
 @keyframes heartUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
 @media (prefers-reduced-motion: reduce){.heart{animation:heartFade 1.2s steps(4) forwards}@keyframes heartFade{to{opacity:0}}}
 /* 8-bit speech bubble: rounded pixel outline (2px per pixel), small stair tail */
-.bubble{position:absolute;bottom:32px;color:#12041a;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1;padding:2px 3px;white-space:nowrap;border:3px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%2312041a' d='M2 0h3v1h-3z M1 1h1v1h-1z M5 1h1v1h-1z M0 2h1v3h-1z M6 2h1v3h-1z M1 5h1v1h-1z M5 5h1v1h-1z M2 6h3v1h-3z'/%3E%3Cpath fill='%23fff' d='M2 1h3v1h-3z M1 2h5v3h-5z M2 5h3v1h-3z'/%3E%3C/svg%3E") 3 fill / 3px / 0 stretch;image-rendering:pixelated;animation:wob .5s steps(2) infinite;z-index:4}
+.bubble{position:absolute;bottom:32px;color:var(--ink);font-family:'Press Start 2P',monospace;font-size:8px;line-height:1;padding:2px 3px;white-space:nowrap;border:3px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%2312041a' d='M2 0h3v1h-3z M1 1h1v1h-1z M5 1h1v1h-1z M0 2h1v3h-1z M6 2h1v3h-1z M1 5h1v1h-1z M5 5h1v1h-1z M2 6h3v1h-3z'/%3E%3Cpath fill='%23fff' d='M2 1h3v1h-3z M1 2h5v3h-5z M2 5h3v1h-3z'/%3E%3C/svg%3E") 3 fill / 3px / 0 stretch;image-rendering:pixelated;animation:wob .5s steps(2) infinite;z-index:4}
 .bubble::after{content:'';position:absolute;bottom:-7px;width:8px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3' width='8' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%2312041a' d='M0 0h1v1h-1z M3 0h1v3h-1z M1 1h1v1h-1z M2 2h1v1h-1z'/%3E%3Cpath fill='%23fff' d='M1 0h2v1h-2z M2 1h1v1h-1z'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%}
 .bubble.tailL::after{left:8px}
 .bubble.tailR::after{right:8px;transform:scaleX(-1)}
 @keyframes wob{50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion: reduce){.bubble{animation:none}}
-#tools{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:5;width:48px;border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:4px 4px 0 #000;display:flex;flex-direction:column}
-.toolbtn{display:grid;place-items:center;width:100%;height:42px;background:#12041a;color:#ffd0e8;border:0;border-top:3px dashed #5a2a73;cursor:pointer;padding:0}
+#tools{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:5;width:48px;border:3px solid #ff3d9a;background:var(--panel);box-shadow:4px 4px 0 var(--shadow);display:flex;flex-direction:column}
+.toolbtn{display:grid;place-items:center;width:100%;height:42px;background:var(--deep);color:var(--sub);border:0;border-top:3px dashed var(--dash);cursor:pointer;padding:0}
 .toolbtn:first-child{border-top:0}
-.toolbtn[aria-pressed="true"]{background:#ff3d9a;color:#12041a}
+.toolbtn[aria-pressed="true"]{background:#ff3d9a;color:var(--ink)}
 /* doghouse */
 #house{position:absolute;left:36px;bottom:4px;width:96px;height:68px;padding:0;background:none;border:0;cursor:pointer;pointer-events:auto;z-index:2;line-height:0}
 #house:hover{filter:brightness(1.3)}
 #house .zzz{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none}
 #house.sleeping .zzz{display:block}
-#house .zzz svg{position:absolute;fill:#fff4fb;opacity:0;animation:zshow 3s steps(1) infinite}
+#house .zzz svg{position:absolute;fill:var(--zzz);opacity:0;animation:zshow 3s steps(1) infinite}
 #house .zzz svg:nth-child(1){left:42px;top:-4px;width:6px;height:6px}
 #house .zzz svg:nth-child(2){left:48px;top:-15px;width:8px;height:8px;animation-name:zshow2}
 #house .zzz svg:nth-child(3){left:56px;top:-27px;width:10px;height:10px;animation-name:zshow3}
@@ -53,71 +59,72 @@ button:disabled{cursor:default}
 @keyframes zshow3{0%,55%{opacity:0}60%,90%{opacity:1}95%,100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){#house .zzz svg{animation:none;opacity:1}}
 /* hover colors */
-a[style*="Press Start 2P"]:hover,button[id$="-play"]:not(:disabled):hover{background:#ffd0e8 !important;color:#12041a !important}
-nav a[style]:hover{background:#ff3d9a !important;color:#12041a !important}
+a[style*="Press Start 2P"]:hover,button[id$="-play"]:not(:disabled):hover{background:#ffd0e8 !important;color:var(--ink) !important}
+nav a[style]:hover{background:#ff3d9a !important;color:var(--ink) !important}
 button[id$="-unload"]:not(:disabled):hover{background:#ff3d9a !important}
 button[id$="-unload"]:not(:disabled):hover svg{fill:#12041a}
-button[id$="-load"]:hover{background:#3a1a4d !important}
-#shelf button:hover{background:#3a1a4d !important}
-.toolbtn:not([aria-pressed="true"]):hover{background:#5a2a73}
+button[id$="-load"]:hover{background:var(--seg) !important}
+#shelf button:hover{background:var(--seg) !important}
+.toolbtn:not([aria-pressed="true"]):hover{background:var(--dash)}
 /* bigger hit area for dogs */
 .dogbtn::before{content:'';position:absolute;left:-12px;right:-12px;top:-6px;bottom:-10px}
 @media (max-width:719px){
   #herobody{padding-right:36px !important;padding-top:64px !important}
-  #tools{top:8px;right:8px;transform:none;width:auto;flex-direction:row;border-width:2px;box-shadow:3px 3px 0 #000}
-  .toolbtn{width:34px;height:30px;border-top:0;border-left:2px dashed #5a2a73}
+  #tools{top:8px;right:8px;transform:none;width:auto;flex-direction:row;border-width:2px;box-shadow:3px 3px 0 var(--shadow)}
+  .toolbtn{width:34px;height:30px;border-top:0;border-left:2px dashed var(--dash)}
   .toolbtn:first-child{border-left:0}
   .toolbtn svg{transform:scale(.75)}
   #house{display:none}
   #np{padding:6px 10px;gap:8px}
   body.np-on{padding-bottom:64px} }
 /* now playing bar */
-#np{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#1d0a2b;border-top:3px solid #ff3d9a;box-shadow:0 -4px 0 #000;font-family:'VT323',monospace}
+#np{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--panel);border-top:3px solid #ff3d9a;box-shadow:0 -4px 0 var(--shadow);font-family:'VT323',monospace}
 #np[hidden]{display:none}
-#np-link{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#f6e9ff}
-#np-link:hover{color:#f6e9ff}
-#np-link:hover #np-text{color:#ff8cc8}
-#np-label{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.2;color:#ff6bb5}
+#np-link{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--text)}
+#np-link:hover{color:var(--text)}
+#np-link:hover #np-text{color:var(--link)}
+#np-label{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.2;color:var(--head)}
 #np-text{font-size:22px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#np-btn{flex:none;min-height:40px;min-width:84px;padding:0 14px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;cursor:pointer}
+#np-btn{flex:none;min-height:40px;min-width:84px;padding:0 14px;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;cursor:pointer}
 #np-btn:hover{background:#ffd0e8}
 body.np-on{padding-bottom:72px}
 /* stylized links*/
 a.stealth-link { text-decoration: none; color: inherit; transition: color 0.2s ease;}
-a.stealth-link:hover {color: #ff8cc8; } /* pink */
+a.stealth-link:hover {color: var(--link); } /* pink */
 </style>
 </head>
 <body>
-<div class="wrap" style="min-height:100vh;background:repeating-conic-gradient(#190626 0% 25%,#12041a 0% 50%) 0 0/32px 32px;padding:40px 24px 64px;color:#f6e9ff;font-family:'VT323',monospace;font-size:24px;line-height:1.35">
+<div class="wrap" style="min-height:100vh;background:repeating-conic-gradient(var(--chk1) 0% 25%,var(--chk2) 0% 50%) 0 0/32px 32px;padding:40px 24px 64px;color:var(--text);font-family:'VT323',monospace;font-size:24px;line-height:1.35">
 <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
 
-<header style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<header style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>isabella.exe</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:14px;padding:16px 20px">
-<a href="#about" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;color:#ffd0e8;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">about</a>
-<a href="#projects" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;color:#ffd0e8;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">projects</a>
-<a href="#skills" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;color:#ffd0e8;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">skills</a>
-<a href="#mixer" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;color:#ffd0e8;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">mixer</a>
-<a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;color:#ffd0e8;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">contact</a>
+<a href="#about" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">about</a>
+<a href="#projects" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">projects</a>
+<a href="#skills" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">skills</a>
+<a href="#mixer" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">mixer</a>
+<a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">contact</a>
+<button type="button" id="theme" aria-label="Switch to light theme" title="theme" style="margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:52px;padding:0;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);cursor:pointer"></button>
 </nav>
 </header>
 
-<section style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<section style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>welcome.html</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <div id="herobody" style="position:relative;display:flex;flex-wrap:wrap;gap:32px;padding:40px 96px 130px 36px;align-items:center">
 <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
-<h1 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(40px,11vw,84px);line-height:1;color:#ff6bb5;text-shadow:5px 5px 0 #5c0b3a">Isabella D'Aniello</h1>
-<p style="margin:0;font-size:36px;line-height:1.15;color:#ffd0e8">Software Engineer in Boston</p>
-<p style="margin:0;max-width:34em;font-size:18px;color:rgba(201,168,224,.42)">pssst: the dogs are friendly</p>
+<h1 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(40px,11vw,84px);line-height:1;color:var(--head);text-shadow:5px 5px 0 var(--hs)">Isabella D'Aniello</h1>
+<p style="margin:0;font-size:36px;line-height:1.15;color:var(--sub)">Software Engineer in Boston</p>
+<p style="margin:0;max-width:34em;font-size:18px;color:var(--psst)">pssst: the dogs are friendly</p>
 <div id="herobtns" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
-<a href="#projects" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">see my projects</a>
-<a href="resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">resume.pdf</a>
+<a href="#projects" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">see my projects</a>
+<a href="resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">resume.pdf</a>
 </div>
 </div>
 <div id="dogzone" style="position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:hidden"></div>
@@ -129,87 +136,87 @@ a.stealth-link:hover {color: #ff8cc8; } /* pink */
 </div>
 </section>
 
-<section id="about" style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<section id="about" style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>about.txt</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <div style="padding:32px 36px;display:flex;flex-direction:column;gap:14px">
-<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:#ff6bb5">About Me</h2>
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:var(--head)">About Me</h2>
 <p style="margin:0;max-width:40em">I graduated from Northeastern's Khoury College of Computer Sciences with a concentration in software in 2026. Some of my Java and Python projects are featured in my projects section, and I've completed smaller works in Typescript, C++, and Racket. While at Northeastern, I was part of the NEU CTF club and participated in a number of their capture the flag events, including their Big CTF (2025) and their Summertime Blues CTF (2026). I also participated in Hackbeanpot 2025 and 2026, receiving an honorable mention on my 2026 project entry. Both of my Hackbeanpot projects can be found in the projects page. Next, I want to join a team that values creativity and teamwork, and I'm excited to keep growing through mentorship and real projects.</p>
 <p style="margin:0;max-width:40em"><br></p>
 <p style="margin:0;max-width:40em">Off the clock: DJing (try the mixer below), live music, and Nintendo 3DS. Recent favorites: Circa Survive, Pierce the Veil, Interview with the Vampire, Glee.</p>
 </div>
 </section>
 
-<section id="projects" style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<section id="projects" style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>projects/</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <div style="padding:32px 36px">
-<h2 style="margin:0 0 8px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:#ff6bb5">Projects</h2>
+<h2 style="margin:0 0 8px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:var(--head)">Projects</h2>
 <ul style="list-style:none;margin:0;padding:0">
-<li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:3px dashed #5a2a73">
+<li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:3px dashed var(--dash)">
 <svg aria-hidden="true" viewBox="0 0 10 13" width="36" height="47" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#ffd0e8" d="M1 0h8v1h-8z M0 1h10v11h-10z M1 12h8v1h-8z"></path><path fill="#ff3d9a" d="M2 4h2v1h-2z M6 4h2v1h-2z M2 5h6v1h-6z M3 6h4v1h-4z M4 7h2v1h-2z"></path><path fill="#12041a" d="M1 2h1v1h-1z M8 10h1v1h-1z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
 <h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/bellacd2104/Concentration-Card-Game">Concentration</a></h3>
 <p style="margin:0 0 10px;max-width:46em;font-size:24px">A card game I wrote in Java. One of my first ever projects. Check out the code on <a href="https://github.com/bellacd2104/Concentration-Card-Game" class="stealth-link" target="_blank">Github</a>.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid #ff8cc8;padding:0 10px;color:#ffd0e8">Java</span></div>
-<a target="_blank" rel="noopener" href="https://github.com/bellacd2104/Concentration-Card-Game" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 20px;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">play now</a>
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid var(--link);padding:0 10px;color:var(--sub)">Java</span></div>
+<a target="_blank" rel="noopener" href="https://github.com/bellacd2104/Concentration-Card-Game" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 20px;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">play now</a>
 </div>
 </li>
-<li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:3px dashed #5a2a73">
+<li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:3px dashed var(--dash)">
 <svg aria-hidden="true" viewBox="0 0 11 13" width="36" height="43" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#e0123f" d="M5 0h1v1h-1z M4 1h3v1h-3z M3 2h5v1h-5z M3 3h5v1h-5z M2 4h7v1h-7z M1 5h9v1h-9z"></path><path fill="#ffc9a8" d="M2 6h7v1h-7z"></path><path fill="#ff8a9a" d="M4 7h3v1h-3z"></path><path fill="#ffffff" d="M1 7h3v1h-3z M7 7h3v1h-3z M1 8h9v1h-9z M2 9h7v1h-7z M3 10h5v1h-5z M4 11h3v1h-3z M5 12h1v1h-1z"></path><path fill="#12041a" d="M3 6h1v1h-1z M7 6h1v1h-1z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
 <h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/abbeyluss/gnome-trip">Gnome Trip</a></h3>
 <p style="margin:0 0 10px;max-width:46em;font-size:24px">Hackbeanpot 2025. A little gnome to aid you on your travels with the help of the Spotify API! Check out the code on <a href="https://github.com/abbeyluss/gnome-trip" class="stealth-link" target="_blank">Github</a> and watch a demo on  <a href="https://devpost.com/software/gnome-trip" class="stealth-link" target="_blank">Devpost</a>.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid #ff8cc8;padding:0 10px;color:#ffd0e8">Python</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid var(--link);padding:0 10px;color:var(--sub)">Python</span></div>
 </div>
 </li>
-<li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0 0;border-top:3px dashed #5a2a73">
+<li style="display:flex;gap:18px;align-items:flex-start;padding:22px 0 0;border-top:3px dashed var(--dash)">
 <svg aria-hidden="true" viewBox="0 0 14 12" width="42" height="36" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#c9a8e0" d="M4 0h10v1h-10z M4 1h10v1h-10z M3 2h10v2h-10z M2 4h10v2h-10z M2 6h10v1h-10z M1 7h12v4h-12z M2 11h10v1h-10z"></path><path fill="#fff4fb" d="M3 4h8v1h-8z M4 3h8v1h-8z M4 2h8v1h-8z M5 1h8v1h-8z"></path><path fill="#ff3d9a" d="M2 7h10v3h-10z"></path><path fill="#fff4fb" d="M3 7h2v1h-2z"></path><path fill="#c4146e" d="M7 8h3v1h-3z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
 <h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/emma-klekotka/Behind-the-Blush">Behind&nbsp;the Blush</a></h3>
 <p style="margin:0 0 10px;max-width:46em;font-size:24px">Hackbeanpot 2026 honorable mention. An AI-powered shopping assistant to help make informed decisions when shopping for makeup and skincare. Check out the code on <a href="https://github.com/emma-klekotka/Behind-the-Blush" class="stealth-link" target="_blank">Github</a> and watch a demo on <a href="https://devpost.com/software/behind-the-blush" class="stealth-link" target="_blank">Devpost</a>.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid #ff8cc8;padding:0 10px;color:#ffd0e8">TypeScript</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid var(--link);padding:0 10px;color:var(--sub)">TypeScript</span></div>
 </div>
 </li>
 </ul>
 </div>
 </section>
 
-<section id="skills" style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<section id="skills" style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>skills.dll</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <div style="padding:32px 36px;display:flex;flex-direction:column;gap:20px">
-<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:#ff6bb5">Skills</h2>
-<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="flex:none;width:150px;color:#ff6bb5">languages</span><span style="flex:1 1 300px">Java, Python, Racket, SQL, C++, TypeScript</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="flex:none;width:150px;color:#ff6bb5">tools</span><span style="flex:1 1 300px">Git, GitHub, Salesforce, Power BI, Jupyter, Linux</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="flex:none;width:150px;color:#ff6bb5">cloud</span><span style="flex:1 1 300px">AWS. Learning Docker and Snowflake.</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center"><span style="flex:none;width:150px;color:#ff6bb5">certification</span>
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:var(--head)">Skills</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="flex:none;width:150px;color:var(--head)">languages</span><span style="flex:1 1 300px">Java, Python, Racket, SQL, C++, TypeScript</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="flex:none;width:150px;color:var(--head)">tools</span><span style="flex:1 1 300px">Git, GitHub, Salesforce, Power BI, Jupyter, Linux</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="flex:none;width:150px;color:var(--head)">cloud</span><span style="flex:1 1 300px">AWS. Learning Docker and Snowflake.</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center"><span style="flex:none;width:150px;color:var(--head)">certification</span>
 <span style="flex:1 1 300px;display:flex;flex-direction:column;gap:8px">
 <span>AWS Certified Cloud Practitioner: in progress</span>
-<span aria-hidden="true" style="display:flex;gap:4px"><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#3a1a4d"></span><span style="width:22px;height:14px;background:#3a1a4d"></span><span style="width:22px;height:14px;background:#3a1a4d"></span></span>
+<span aria-hidden="true" style="display:flex;gap:4px"><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:#ff3d9a"></span><span style="width:22px;height:14px;background:var(--seg)"></span><span style="width:22px;height:14px;background:var(--seg)"></span><span style="width:22px;height:14px;background:var(--seg)"></span></span>
 </span></div>
 </div>
 </section>
 
-<section id="mixer" style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<section id="mixer" style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>mixer.exe</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <div style="padding:18px 36px 20px;display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:32px;line-height:1.1;color:#ff6bb5">DJ booth</h2>
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:32px;line-height:1.1;color:var(--head)">DJ booth</h2>
 <p style="margin:0;max-width:none;font-size:22px">Drag a record onto a deck, or tap a record and then tap a deck. Hit play, then mess with the speed, volume and crossfader.</p>
 <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch;justify-content:center">
-<div id="deck-a" style="flex:1 1 360px;max-width:400px;box-sizing:border-box;border:3px solid #5a2a73;background:#12041a;padding:10px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px">
-<p style="margin:0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;color:#ff6bb5">deck A</p>
+<div id="deck-a" class="dk" style="flex:1 1 360px;max-width:400px;box-sizing:border-box;border:3px solid var(--dash);background:var(--deep);padding:10px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+<p style="margin:0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;color:var(--head)">deck A</p>
 <div style="position:relative;line-height:0">
-<button type="button" id="a-load" aria-label="Load the selected record onto deck A" style="padding:8px;background:#1d0a2b;border:3px solid #5a2a73;cursor:pointer;line-height:0">
+<button type="button" id="a-load" aria-label="Load the selected record onto deck A" style="padding:8px;background:var(--panel);border:3px solid var(--dash);cursor:pointer;line-height:0">
 <div id="a-platter" style="width:112px;height:112px">
 <svg aria-hidden="true" viewBox="0 0 16 16" width="112" height="112" shape-rendering="crispEdges"><path fill="#0b0212" d="M5 0h6v1h-6z M3 1h10v1h-10z M2 2h12v1h-12z M1 3h14v2h-14z M0 5h16v6h-16z M1 11h14v2h-14z M2 13h12v1h-12z M3 14h10v1h-10z M5 15h6v1h-6z"></path><path fill="#5a2a73" d="M7 13h2v2h-2z"></path><path fill="#ffffff" d="M7 1h2v2h-2z"></path><path id="a-label" fill="#3a1a4d" d="M6 5h4v1h-4z M5 6h6v4h-6z M6 10h4v1h-4z"></path><path fill="#0b0212" d="M7 7h2v2h-2z"></path></svg>
 </div>
@@ -218,20 +225,20 @@ a.stealth-link:hover {color: #ff8cc8; } /* pink */
 </div>
 <p id="a-title" style="margin:0;font-size:24px;line-height:1.1;text-align:center">empty: load a record</p>
 <div style="display:flex;gap:8px;width:100%">
-<button type="button" id="a-play" style="min-height:44px;flex:1 1 0;min-width:0;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play</button>
-<button type="button" id="a-unload" aria-label="Unload the record from deck A" style="flex:none;width:48px;min-height:44px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;cursor:pointer;line-height:0;padding:0"><svg aria-hidden="true" viewBox="0 0 9 8" width="22" height="20" shape-rendering="crispEdges" fill="#ffd0e8"><path d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 6h9v2h-9z"></path></svg></button>
+<button type="button" id="a-play" style="min-height:44px;flex:1 1 0;min-width:0;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play</button>
+<button type="button" id="a-unload" aria-label="Unload the record from deck A" style="flex:none;width:48px;min-height:44px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;line-height:0;padding:0"><svg aria-hidden="true" viewBox="0 0 9 8" width="22" height="20" shape-rendering="crispEdges" fill="#ffd0e8"><path d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 6h9v2h-9z"></path></svg></button>
 </div>
 <label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>speed</span><span id="a-spdtxt">0%</span></span><span style="position:relative;display:block"><span aria-hidden="true" style="position:absolute;left:50%;top:6px;width:2px;height:16px;margin-left:-1px;background:#ffd0e8;pointer-events:none"></span><input id="a-spd" type="range" min="-10" max="10" step="1" value="0" style="position:relative;z-index:1;display:block;width:100%;accent-color:#ff3d9a;margin:0;height:28px"></span></label>
 <label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>volume</span><span id="a-voltxt">80%</span></span><input id="a-vol" type="range" min="0" max="100" step="1" value="80" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
-<div id="a-meters" aria-hidden="true" style="display:flex;gap:3px"><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span></div>
+<div id="a-meters" aria-hidden="true" style="display:flex;gap:3px"><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span></div>
 </div>
-<div style="flex:0 0 150px;box-sizing:border-box;border:3px solid #5a2a73;background:#12041a;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
-<label style="width:100%;display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.2"><span style="text-align:center">crossfader</span><input id="fade" type="range" min="0" max="100" step="1" value="50" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"><span style="display:flex;justify-content:space-between;color:#ff6bb5"><span>A</span><span>B</span></span></label>
+<div class="dk" style="flex:0 0 150px;box-sizing:border-box;border:3px solid var(--dash);background:var(--deep);padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+<label style="width:100%;display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.2"><span style="text-align:center">crossfader</span><input id="fade" type="range" min="0" max="100" step="1" value="50" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"><span style="display:flex;justify-content:space-between;color:var(--head)"><span>A</span><span>B</span></span></label>
 </div>
-<div id="deck-b" style="flex:1 1 360px;max-width:400px;box-sizing:border-box;border:3px solid #5a2a73;background:#12041a;padding:10px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px">
-<p style="margin:0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;color:#ff6bb5">deck B</p>
+<div id="deck-b" class="dk" style="flex:1 1 360px;max-width:400px;box-sizing:border-box;border:3px solid var(--dash);background:var(--deep);padding:10px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+<p style="margin:0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;color:var(--head)">deck B</p>
 <div style="position:relative;line-height:0">
-<button type="button" id="b-load" aria-label="Load the selected record onto deck B" style="padding:8px;background:#1d0a2b;border:3px solid #5a2a73;cursor:pointer;line-height:0">
+<button type="button" id="b-load" aria-label="Load the selected record onto deck B" style="padding:8px;background:var(--panel);border:3px solid var(--dash);cursor:pointer;line-height:0">
 <div id="b-platter" style="width:112px;height:112px">
 <svg aria-hidden="true" viewBox="0 0 16 16" width="112" height="112" shape-rendering="crispEdges"><path fill="#0b0212" d="M5 0h6v1h-6z M3 1h10v1h-10z M2 2h12v1h-12z M1 3h14v2h-14z M0 5h16v6h-16z M1 11h14v2h-14z M2 13h12v1h-12z M3 14h10v1h-10z M5 15h6v1h-6z"></path><path fill="#5a2a73" d="M7 13h2v2h-2z"></path><path fill="#ffffff" d="M7 1h2v2h-2z"></path><path id="b-label" fill="#3a1a4d" d="M6 5h4v1h-4z M5 6h6v4h-6z M6 10h4v1h-4z"></path><path fill="#0b0212" d="M7 7h2v2h-2z"></path></svg>
 </div>
@@ -240,41 +247,41 @@ a.stealth-link:hover {color: #ff8cc8; } /* pink */
 </div>
 <p id="b-title" style="margin:0;font-size:24px;line-height:1.1;text-align:center">empty: load a record</p>
 <div style="display:flex;gap:8px;width:100%">
-<button type="button" id="b-play" style="min-height:44px;flex:1 1 0;min-width:0;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play</button>
-<button type="button" id="b-unload" aria-label="Unload the record from deck B" style="flex:none;width:48px;min-height:44px;background:#12041a;border:3px solid #ff3d9a;box-shadow:4px 4px 0 #000;cursor:pointer;line-height:0;padding:0"><svg aria-hidden="true" viewBox="0 0 9 8" width="22" height="20" shape-rendering="crispEdges" fill="#ffd0e8"><path d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 6h9v2h-9z"></path></svg></button>
+<button type="button" id="b-play" style="min-height:44px;flex:1 1 0;min-width:0;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play</button>
+<button type="button" id="b-unload" aria-label="Unload the record from deck B" style="flex:none;width:48px;min-height:44px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;line-height:0;padding:0"><svg aria-hidden="true" viewBox="0 0 9 8" width="22" height="20" shape-rendering="crispEdges" fill="#ffd0e8"><path d="M4 0h1v1h-1z M3 1h3v1h-3z M2 2h5v1h-5z M1 3h7v1h-7z M0 4h9v1h-9z M0 6h9v2h-9z"></path></svg></button>
 </div>
 <label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>speed</span><span id="b-spdtxt">0%</span></span><span style="position:relative;display:block"><span aria-hidden="true" style="position:absolute;left:50%;top:6px;width:2px;height:16px;margin-left:-1px;background:#ffd0e8;pointer-events:none"></span><input id="b-spd" type="range" min="-10" max="10" step="1" value="0" style="position:relative;z-index:1;display:block;width:100%;accent-color:#ff3d9a;margin:0;height:28px"></span></label>
 <label style="width:100%;display:flex;flex-direction:column;gap:2px;font-size:22px;line-height:1.2"><span style="display:flex;justify-content:space-between"><span>volume</span><span id="b-voltxt">80%</span></span><input id="b-vol" type="range" min="0" max="100" step="1" value="80" style="width:100%;accent-color:#ff3d9a;margin:0;height:28px"></label>
-<div id="b-meters" aria-hidden="true" style="display:flex;gap:3px"><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span><span style="width:16px;height:10px;background:#3a1a4d"></span></div>
+<div id="b-meters" aria-hidden="true" style="display:flex;gap:3px"><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span><span style="width:16px;height:10px;background:var(--seg)"></span></div>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<p style="margin:0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;color:#ff6bb5">record shelf</p>
-<div id="shelf" style="display:flex;flex-wrap:wrap;gap:14px;padding:12px 12px 8px;background:#12041a;border:3px solid #5a2a73;border-bottom:8px solid #5a2a73"></div>
+<p style="margin:0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;color:var(--head)">record shelf</p>
+<div id="shelf" class="dk" style="display:flex;flex-wrap:wrap;gap:14px;padding:12px 12px 8px;background:var(--deep);border:3px solid var(--dash);border-bottom:8px solid var(--dash)"></div>
 </div>
 </div>
 </section>
 
-<section id="contact" style="border:3px solid #ff3d9a;background:#1d0a2b;box-shadow:8px 8px 0 #000">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:#12041a;padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
+<section id="contact" style="border:3px solid #ff3d9a;background:var(--panel);box-shadow:8px 8px 0 var(--shadow)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ff3d9a;color:var(--ink);padding:8px 12px;font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.4">
 <span>contact.me</span>
-<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span><span style="width:16px;height:16px;background:#ffd0e8;border:2px solid #12041a;box-sizing:border-box"></span></span>
+<span aria-hidden="true" style="display:flex;gap:6px"><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span><span style="width:16px;height:16px;background:var(--sq);border:2px solid var(--ink);box-sizing:border-box"></span></span>
 </div>
 <div style="padding:32px 36px;display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:#ff6bb5">Contact</h2>
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1;color:var(--head)">Contact</h2>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a target="_blank" rel="noopener" href="https://github.com/bellacd2104" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">github</a>
-<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/isabelladaniello" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">linkedin</a>
-<a href="mailto:bella.daniello@outlook.com" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">email</a>
-<a href="resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:#12041a;border:3px solid #ffd0e8;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">resume.pdf</a>
+<a target="_blank" rel="noopener" href="https://github.com/bellacd2104" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">github</a>
+<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/isabelladaniello" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">linkedin</a>
+<a href="mailto:bella.daniello@outlook.com" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">email</a>
+<a href="resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:148px;height:44px;box-sizing:border-box;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none">resume.pdf</a>
 </div>
 </div>
 </section>
 
 <footer style="display:flex;flex-direction:column;gap:14px;align-items:center">
-<div aria-hidden="true" style="width:100%;height:24px;background:repeating-conic-gradient(#ff3d9a 0% 25%,#12041a 0% 50%) 0 0/24px 24px"></div>
-<p style="margin:0;color:#c9a8e0;font-size:22px;text-align:center">© 2026 Isabella D'Aniello. Hosted on GitHub Pages.</p>
-<p id="credits" style="margin:0;color:#c9a8e0;font-size:18px;text-align:center;max-width:44em">Mixer music from Pixabay: Montogoronto, DjLofi, Retro-BGM-Chan, Monume, NoCopyrightSound633, NiKneT_Art.</p>
+<div aria-hidden="true" style="width:100%;height:24px;background:repeating-conic-gradient(#ff3d9a 0% 25%,var(--page) 0% 50%) 0 0/24px 24px"></div>
+<p style="margin:0;color:var(--muted);font-size:22px;text-align:center">© 2026 Isabella D'Aniello. Hosted on GitHub Pages.</p>
+<p id="credits" style="margin:0;color:var(--muted);font-size:18px;text-align:center;max-width:44em">Mixer music from Pixabay: Montogoronto, DjLofi, Retro-BGM-Chan, Monume, NoCopyrightSound633, NiKneT_Art.</p>
 </footer>
 
 </div>
@@ -283,6 +290,6 @@ a.stealth-link:hover {color: #ff8cc8; } /* pink */
 <a id="np-link" href="#mixer"><span id="np-label">now playing</span><span id="np-text"></span></a>
 <button type="button" id="np-btn" aria-label="Pause the mixer">pause</button>
 </div>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
