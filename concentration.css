@@ -14,7 +14,7 @@
 /* cards keep the original Java design on purpose, not the 8-bit style */
 .cc-card{aspect-ratio:76/110;min-width:0;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--text);font-family:'Lucida Grande','Lucida Sans Unicode','Lucida Sans',Verdana,'DejaVu Sans',sans-serif;font-size:18px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cc-card svg{display:block;width:100%;height:100%}
-.cc-card text{font-size:20px}
+.cc-card text{font-size:20px;font-weight:700}
 .cc-card.back:hover{filter:brightness(1.12)}
 .cc-card.front,.cc-card.matched{cursor:default}
 .cc-end{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
@@ -25,6 +25,7 @@
   .cc-body{padding:8px}
   .cc-top p{font-size:20px;line-height:1.15}
   .cc-board{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .cc-board .cc-card:nth-child(49){grid-column-start:2} /* center the last row of 4 */
   .cc-card{font-size:15px}
   .cc-card text{font-size:27px;transform:translate(5px,5px)} /* bigger ranks so they read on a small card */
   .cc-msg{font-size:34px}
