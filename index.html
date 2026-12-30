@@ -11,10 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--page:#12041a;--chk1:#190626;--chk2:#12041a;--panel:#1d0a2b;--ink:#12041a;--deep:#12041a;--text:#f6e9ff;--sub:#ffd0e8;--head:#ff6bb5;--hs:#5c0b3a;--link:#ff8cc8;--linkh:#ffffff;--dash:#5a2a73;--muted:#c9a8e0;--psst:rgba(201,168,224,.42);--shadow:#000;--btnb:#ffd0e8;--sq:#ffd0e8;--seg:#3a1a4d;--focus:#ffffff;--zzz:#fff4fb}
-html[data-theme="light"]{--page:#e6d9ff;--chk1:#f0e8ff;--chk2:#e6d9ff;--panel:#f9f5ff;--ink:#2a1245;--deep:#ffffff;--text:#2a1245;--sub:#6a4a96;--head:#b3166f;--hs:#e3c4f2;--link:#a0146a;--linkh:#2a1245;--dash:#c1a6e6;--muted:#6a4a96;--psst:rgba(106,74,150,.65);--shadow:#2a1245;--btnb:#2a1245;--sq:#ffffff;--seg:#d3c2f0;--focus:#2a1245;--zzz:#7b3fb0}
+html[data-theme="light"]{--page:#fff1da;--chk1:#fff8ea;--chk2:#fff1da;--panel:#fffdf6;--ink:#2b1233;--deep:#ffffff;--text:#2b1233;--sub:#7a4a6a;--head:#c4146e;--hs:#ffc9dd;--link:#b81369;--linkh:#2b1233;--dash:#e6c3d6;--muted:#7a4a6a;--psst:rgba(122,74,106,.7);--shadow:#2b1233;--btnb:#2b1233;--sq:#ffffff;--seg:#e6c3d6;--focus:#2b1233;--zzz:#7b3fb0}
 .dk{--page:#12041a;--chk1:#190626;--chk2:#12041a;--panel:#1d0a2b;--ink:#12041a;--deep:#12041a;--text:#f6e9ff;--sub:#ffd0e8;--head:#ff6bb5;--hs:#5c0b3a;--link:#ff8cc8;--linkh:#ffffff;--dash:#5a2a73;--muted:#c9a8e0;--psst:rgba(201,168,224,.42);--shadow:#000;--btnb:#ffd0e8;--sq:#ffd0e8;--seg:#3a1a4d;--focus:#ffffff;--zzz:#fff4fb;color:#f6e9ff}
-#theme:hover{background:#ff3d9a !important;color:var(--ink) !important}
-html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone,html[data-theme="light"] .puff{filter:drop-shadow(1px 0 0 #2a1245) drop-shadow(-1px 0 0 #2a1245) drop-shadow(0 1px 0 #2a1245) drop-shadow(0 -1px 0 #2a1245)}
+/* 8-bit light switch: theme toggle */
+#theme{margin-left:auto;width:44px;height:44px;padding:0;background:none;border:0;box-shadow:4px 4px 0 var(--shadow);line-height:0;cursor:pointer}
+#theme:hover{filter:brightness(1.08)}
+html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone,html[data-theme="light"] .puff{filter:drop-shadow(1px 0 0 #2b1233) drop-shadow(-1px 0 0 #2b1233) drop-shadow(0 1px 0 #2b1233) drop-shadow(0 -1px 0 #2b1233)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--page)}
 html{scroll-behavior:smooth}
@@ -75,26 +77,35 @@ button[id$="-load"]:hover{background:var(--seg) !important}
   .toolbtn:first-child{border-left:0}
   .toolbtn svg{transform:scale(.75)}
   #house{display:none}
-  #np{padding:6px 10px;gap:8px}
-  body.np-on{padding-bottom:64px} }
-/* now playing bar */
-#np{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--panel);border-top:3px solid #ff3d9a;box-shadow:0 -4px 0 var(--shadow);font-family:'VT323',monospace}
+}
+/* now playing bar: fixed to the top of the page */
+html{overflow-anchor:none}
+#np{position:fixed;left:0;right:0;top:0;z-index:30;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px;background:var(--panel);border-bottom:3px solid #ff3d9a;font-family:'VT323',monospace}
 #np[hidden]{display:none}
-#np-link{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--text)}
-#np-link:hover{color:var(--text)}
-#np-link:hover #np-text{color:var(--link)}
-#np-label{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.2;color:var(--head)}
-#np-text{font-size:22px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#np-btn{flex:none;min-height:40px;min-width:84px;padding:0 14px;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:11px;cursor:pointer}
-#np-btn:hover{background:#ffd0e8}
-body.np-on{padding-bottom:72px}
+#np-link{min-width:0;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+#np-link:hover{color:var(--link)}
+#np-label{flex:none;font-family:'Press Start 2P',monospace;font-size:10px;line-height:1;color:var(--head)}
+#np-text{font-size:24px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np-btn{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;color:#ff3d9a;cursor:pointer}
+#np-btn:hover{color:var(--text)}
+html.np-on{scroll-padding-top:60px}
+html.np-on body{padding-top:48px}
+@media (max-width:719px){
+  #np{gap:4px;padding:0 10px 0 4px;justify-content:flex-start}
+  #np-label{display:none}
+  #np-text{font-size:21px}
+}
 /* stylized links*/
 a.stealth-link { text-decoration: none; color: inherit; transition: color 0.2s ease;}
 a.stealth-link:hover {color: var(--link); } /* pink */
 </style>
-<link rel="stylesheet" href="concentration.css?v=2">
+<link rel="stylesheet" href="concentration.css?v=3">
 </head>
 <body>
+<div id="np" role="region" aria-label="Now playing" hidden>
+<button type="button" id="np-btn" aria-label="Pause the mixer"></button>
+<a id="np-link" href="#mixer"><span id="np-label">now playing</span><span id="np-text"></span></a>
+</div>
 <div class="wrap" style="min-height:100vh;background:repeating-conic-gradient(var(--chk1) 0% 25%,var(--chk2) 0% 50%) 0 0/32px 32px;padding:40px 24px 64px;color:var(--text);font-family:'VT323',monospace;font-size:24px;line-height:1.35">
 <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
 
@@ -109,7 +120,7 @@ a.stealth-link:hover {color: var(--link); } /* pink */
 <a href="#skills" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">skills</a>
 <a href="#mixer" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">mixer</a>
 <a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);font-family:'Press Start 2P',monospace;font-size:12px;text-decoration:none">contact</a>
-<button type="button" id="theme" aria-label="Switch to light theme" title="theme" style="margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:52px;padding:0;background:var(--deep);border:3px solid #ff3d9a;box-shadow:4px 4px 0 var(--shadow);color:var(--sub);cursor:pointer"></button>
+<button type="button" id="theme" role="switch" aria-checked="false" aria-label="Light theme" title="light switch"></button>
 </nav>
 </header>
 
@@ -162,7 +173,7 @@ a.stealth-link:hover {color: var(--link); } /* pink */
 <svg aria-hidden="true" viewBox="0 0 10 13" width="36" height="47" shape-rendering="crispEdges" style="flex:none;margin-top:2px"><path fill="#ffd0e8" d="M1 0h8v1h-8z M0 1h10v11h-10z M1 12h8v1h-8z"></path><path fill="#ff3d9a" d="M2 4h2v1h-2z M6 4h2v1h-2z M2 5h6v1h-6z M3 6h4v1h-4z M4 7h2v1h-2z"></path><path fill="#12041a" d="M1 2h1v1h-1z M8 10h1v1h-1z"></path></svg>
 <div style="flex:1 1 0;min-width:0">
 <h3 style="margin:0 0 4px;font-family:'VT323',monospace;font-weight:400;font-size:34px;line-height:1.1"><a target="_blank" rel="noopener" href="https://github.com/bellacd2104/Concentration-Card-Game">Concentration</a></h3>
-<p style="margin:0 0 10px;max-width:46em;font-size:24px">A card game I wrote in Java. One of my first ever projects. Check out the code on <a href="https://github.com/bellacd2104/Concentration-Card-Game" class="stealth-link" target="_blank">Github</a> or try it out below.</p>
+<p style="margin:0 0 10px;max-width:46em;font-size:24px">A card game I wrote in Java. One of my first ever projects. Check out the code on <a href="https://github.com/bellacd2104/Concentration-Card-Game" class="stealth-link" target="_blank">Github</a>.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:21px"><span style="border:2px solid var(--link);padding:0 10px;color:var(--sub)">Java</span></div>
 <button type="button" id="concentration-play" aria-expanded="false" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 20px;background:#ff3d9a;color:var(--ink);border:3px solid var(--btnb);box-shadow:4px 4px 0 var(--shadow);font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer">play now</button>
 </div>
@@ -287,11 +298,7 @@ a.stealth-link:hover {color: var(--link); } /* pink */
 
 </div>
 </div>
-<div id="np" role="region" aria-label="Now playing" hidden>
-<a id="np-link" href="#mixer"><span id="np-label">now playing</span><span id="np-text"></span></a>
-<button type="button" id="np-btn" aria-label="Pause the mixer">pause</button>
-</div>
-<script src="script.js?v=6"></script>
-<script src="concentration.js?v=1"></script>
+<script src="script.js?v=7"></script>
+<script src="concentration.js?v=3"></script>
 </body>
 </html>
