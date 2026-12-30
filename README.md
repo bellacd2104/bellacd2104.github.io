@@ -1,16 +1,18 @@
-# Isabella D'Aniello portfolio
+# isabella.exe
 
-## Files
+My portfolio site: **[bellacd2104.github.io](https://bellacd2104.github.io)**
 
-- `index.html`: the page (all the content and styles)
-- `script.js`: the dogs, the tool sidebar and the DJ booth
-- `resume.pdf`: opened by both resume.pdf buttons
+## How it's built
 
-## Links
+Plain HTML, CSS and JavaScript, with no libraries and no build step. It's hosted on GitHub Pages.
 
-All project and profile links are filled in:
+- `index.html`: the page content, styles and theme colors
+- `script.js`: the interactive parts, including the DJ mixer
+- `concentration.js` and `concentration.css`: a playable version of [Concentration](https://github.com/bellacd2104/Concentration-Card-Game), a card game I first wrote in Java
+- `audio/`: the mixer tracks
 
-- Concentration: `github.com/bellacd2104/Concentration-Card-Game`
-- Gnome Trip: `github.com/abbeyluss/gnome-trip`
-- Behind the Blush: `github.com/emma-klekotka/Behind-the-Blush`
-- Contact GitHub button: `github.com/bellacd2104`
+To run it locally, download the repo and open `index.html` in a browser.
+
+## Credits
+
+Music from [Pixabay](https://pixabay.com/music/), by Montogoronto, DjLofi, Retro-BGM-Chan, Monume, NoCopyrightSound633 and NiKneT_Art. Fonts are Press Start 2P, Pixelify Sans and VT323, from Google Fonts.
