@@ -77,12 +77,15 @@ button[id$="-load"]:hover{background:var(--seg) !important}
 .dogbtn::before{content:'';position:absolute;left:-12px;right:-12px;top:-6px;bottom:-10px}
 @media (max-width:719px){
   #herobody{padding-right:36px !important}
-  #tools{top:auto;bottom:8px;right:8px;transform:none;width:38px;border-width:2px;box-shadow:3px 3px 0 var(--shadow)} /* bottom right, beside the dogs */
+  #tools{top:auto;bottom:130px;right:8px;transform:none;width:38px;border-width:2px;box-shadow:3px 3px 0 var(--shadow)} /* beside the buttons, above the dogs' path */
   .toolbtn{height:34px;border-top-width:2px}
   .toolbtn svg{transform:scale(.75)}
+  #herobtns{padding-right:22px} /* leaves room for the toolbar */
   #house{display:none}
   .dog-extra{display:none} /* 3 dogs on phones instead of 6 */
 }
+@media (max-width:374px){#herobtns a{padding:0 12px !important}}
+@media (max-width:340px){#herobtns a{font-size:11px !important}}
 /* now playing bar: sits at the top of the site, above the header, and scrolls with the page */
 html{overflow-anchor:none}
 #np{display:flex;align-items:stretch;min-height:62px;background:var(--panel);border:3px solid #ff3d9a;box-shadow:8px 8px 0 var(--shadow)}
@@ -312,7 +315,7 @@ a.stealth-link:hover {color: var(--link); } /* pink */
 
 </div>
 </div>
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 <script src="concentration.js?v=3"></script>
 </body>
 </html>
