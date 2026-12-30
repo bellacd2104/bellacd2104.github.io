@@ -18,7 +18,7 @@ html[data-theme="light"]{--page:#e6d9ff;--chk1:#f0e8ff;--chk2:#e6d9ff;--panel:#f
 html[data-theme="light"] #theme{--o:#2a1245;--plate:#e3d2fa;--edge:#b79be0;--lite:#faf6ff;--slot:#a98bd6;--face:#ffd0e8;--tip:#ffffff;--under:#b3166f}
 #theme svg{display:block;filter:drop-shadow(4px 4px 0 var(--shadow))}
 #theme:hover{filter:brightness(1.1)}
-html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone,html[data-theme="light"] .puff{filter:drop-shadow(1px 0 0 #2a1245) drop-shadow(-1px 0 0 #2a1245) drop-shadow(0 1px 0 #2a1245) drop-shadow(0 -1px 0 #2a1245)}
+html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone{filter:drop-shadow(1px 0 0 #2a1245) drop-shadow(-1px 0 0 #2a1245) drop-shadow(0 1px 0 #2a1245) drop-shadow(0 -1px 0 #2a1245)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--page)}
 html{scroll-behavior:smooth}
@@ -32,7 +32,10 @@ button:disabled{cursor:default}
 .arm{transition:transform .5s steps(6)}
 @media (prefers-reduced-motion: reduce){.arm{transition:none}}
 .dog button{pointer-events:auto}
-.dogbtn,.bal{cursor:pointer}
+.dogbtn,.bal{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* pop star: the light theme outline is drawn as a stroke, because a filter here left marks behind on iPhones */
+.puff{transform:translateZ(0)}
+html[data-theme="light"] .puff path{stroke:#2a1245;stroke-width:.5px;paint-order:stroke}
 #herobody.tool-hand,#herobody.tool-hand .dogbtn,#herobody.tool-hand .bal{cursor:var(--cur-hand,grab)}
 #herobody.tool-bone,#herobody.tool-bone .dogbtn,#herobody.tool-bone .bal{cursor:var(--cur-bone,copy)}
 .heart{animation:heartUp 1.2s steps(8) forwards}
@@ -73,10 +76,9 @@ button[id$="-load"]:hover{background:var(--seg) !important}
 /* bigger hit area for dogs */
 .dogbtn::before{content:'';position:absolute;left:-12px;right:-12px;top:-6px;bottom:-10px}
 @media (max-width:719px){
-  #herobody{padding-right:36px !important;padding-top:64px !important}
-  #tools{top:8px;right:8px;transform:none;width:auto;flex-direction:row;border-width:2px;box-shadow:3px 3px 0 var(--shadow)}
-  .toolbtn{width:34px;height:30px;border-top:0;border-left:2px dashed var(--dash)}
-  .toolbtn:first-child{border-left:0}
+  #herobody{padding-right:36px !important}
+  #tools{top:auto;bottom:8px;right:8px;transform:none;width:38px;border-width:2px;box-shadow:3px 3px 0 var(--shadow)} /* bottom right, beside the dogs */
+  .toolbtn{height:34px;border-top-width:2px}
   .toolbtn svg{transform:scale(.75)}
   #house{display:none}
   .dog-extra{display:none} /* 3 dogs on phones instead of 6 */
@@ -310,7 +312,7 @@ a.stealth-link:hover {color: var(--link); } /* pink */
 
 </div>
 </div>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 <script src="concentration.js?v=3"></script>
 </body>
 </html>
