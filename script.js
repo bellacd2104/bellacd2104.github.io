@@ -104,7 +104,6 @@
   /* ------------------------------------------------------------------ */
   var WAKE_STAGGER = 1200; /* ms between each dog waking up */
   var ZZZ_DELAY = 1500;   /* ms after everyone is inside before the zzZ starts */
-  var toolsEl = document.getElementById('tools');
   var sleepMode = false;
   var zzzAt = 0;
   var doorPx = 0, doorInPx = 0, zoneW = 1;
@@ -457,11 +456,8 @@
       doorIn = doorInPx / zr.width * 100;
     }
     var dw = 64 / Math.max(1, zr.width) * 100;
-    /* phones: turn around just before the toolbar, which sits to the right of the dogs */
-    var maxX = 90;
-    if (mobileMQ && mobileMQ.matches && zr.width > 0) {
-      maxX = Math.max(10, (toolsEl.getBoundingClientRect().left - zr.left - 8 - 63) / zr.width * 100);
-    }
+    /* phones: turn around with the same gap on the right as on the left (2%) */
+    var maxX = mobileMQ && mobileMQ.matches ? Math.min(90, 98 - dw) : 90;
     return { edge: edge, fs: fs, door: door, doorIn: doorIn, dw: dw, maxX: maxX };
   }
 
