@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--page:#12041a;--chk1:#190626;--chk2:#12041a;--panel:#1d0a2b;--ink:#12041a;--deep:#12041a;--text:#f6e9ff;--sub:#ffd0e8;--head:#ff6bb5;--hs:#5c0b3a;--link:#ff8cc8;--linkh:#ffffff;--dash:#5a2a73;--muted:#c9a8e0;--psst:rgba(201,168,224,.42);--shadow:#000;--btnb:#ffd0e8;--sq:#ffd0e8;--seg:#3a1a4d;--focus:#ffffff;--zzz:#fff4fb}
-html[data-theme="light"]{--page:#fff1da;--chk1:#fff8ea;--chk2:#fff1da;--panel:#fffdf6;--ink:#2b1233;--deep:#ffffff;--text:#2b1233;--sub:#7a4a6a;--head:#c4146e;--hs:#ffc9dd;--link:#b81369;--linkh:#2b1233;--dash:#e6c3d6;--muted:#7a4a6a;--psst:rgba(122,74,106,.7);--shadow:#2b1233;--btnb:#2b1233;--sq:#ffffff;--seg:#e6c3d6;--focus:#2b1233;--zzz:#7b3fb0}
+html[data-theme="light"]{--page:#e6d9ff;--chk1:#f0e8ff;--chk2:#e6d9ff;--panel:#f9f5ff;--ink:#2a1245;--deep:#ffffff;--text:#2a1245;--sub:#6a4a96;--head:#b3166f;--hs:#e3c4f2;--link:#a0146a;--linkh:#2a1245;--dash:#c1a6e6;--muted:#6a4a96;--psst:rgba(106,74,150,.65);--shadow:#2a1245;--btnb:#2a1245;--sq:#ffffff;--seg:#d3c2f0;--focus:#2a1245;--zzz:#7b3fb0}
 .dk{--page:#12041a;--chk1:#190626;--chk2:#12041a;--panel:#1d0a2b;--ink:#12041a;--deep:#12041a;--text:#f6e9ff;--sub:#ffd0e8;--head:#ff6bb5;--hs:#5c0b3a;--link:#ff8cc8;--linkh:#ffffff;--dash:#5a2a73;--muted:#c9a8e0;--psst:rgba(201,168,224,.42);--shadow:#000;--btnb:#ffd0e8;--sq:#ffd0e8;--seg:#3a1a4d;--focus:#ffffff;--zzz:#fff4fb;color:#f6e9ff}
 /* 8-bit light switch: theme toggle, colored to match each theme */
 #theme{--o:#ff3d9a;--plate:#4a2466;--edge:#2c1240;--lite:#7a4a9c;--slot:#12041a;--face:#ffd0e8;--tip:#ffffff;--under:#c42a72;flex:none;width:52px;height:48px;margin:-2px 0 -2px auto;padding:0;background:none;border:0;line-height:0;cursor:pointer}
-html[data-theme="light"] #theme{--o:#2b1233;--plate:#ffc9dd;--edge:#e88db5;--lite:#fff4f8;--slot:#d977a5;--face:#fffdf6;--tip:#ffffff;--under:#c4146e}
+html[data-theme="light"] #theme{--o:#2a1245;--plate:#e3d2fa;--edge:#b79be0;--lite:#faf6ff;--slot:#a98bd6;--face:#ffd0e8;--tip:#ffffff;--under:#b3166f}
 #theme svg{display:block;filter:drop-shadow(4px 4px 0 var(--shadow))}
 #theme:hover{filter:brightness(1.1)}
-html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone,html[data-theme="light"] .puff{filter:drop-shadow(1px 0 0 #2b1233) drop-shadow(-1px 0 0 #2b1233) drop-shadow(0 1px 0 #2b1233) drop-shadow(0 -1px 0 #2b1233)}
+html[data-theme="light"] .dogbtn svg,html[data-theme="light"] .bone,html[data-theme="light"] .puff{filter:drop-shadow(1px 0 0 #2a1245) drop-shadow(-1px 0 0 #2a1245) drop-shadow(0 1px 0 #2a1245) drop-shadow(0 -1px 0 #2a1245)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--page)}
 html{scroll-behavior:smooth}
@@ -79,6 +79,7 @@ button[id$="-load"]:hover{background:var(--seg) !important}
   .toolbtn:first-child{border-left:0}
   .toolbtn svg{transform:scale(.75)}
   #house{display:none}
+  .dog-extra{display:none} /* 3 dogs on phones instead of 6 */
 }
 /* now playing bar: sits at the top of the site, above the header, and scrolls with the page */
 html{overflow-anchor:none}
@@ -309,7 +310,7 @@ a.stealth-link:hover {color: var(--link); } /* pink */
 
 </div>
 </div>
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 <script src="concentration.js?v=3"></script>
 </body>
 </html>
