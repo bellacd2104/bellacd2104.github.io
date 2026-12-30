@@ -104,6 +104,7 @@
   /* ------------------------------------------------------------------ */
   var WAKE_STAGGER = 1200; /* ms between each dog waking up */
   var ZZZ_DELAY = 1500;   /* ms after everyone is inside before the zzZ starts */
+  var toolsEl = document.getElementById('tools');
   var sleepMode = false;
   var zzzAt = 0;
   var doorPx = 0, doorInPx = 0, zoneW = 1;
@@ -261,7 +262,7 @@
     el.style.cssText = 'position:absolute;width:63px;height:24px;';
     el.innerHTML =
       '<div class="balloons"></div>' +
-      '<svg class="puff" aria-hidden="true" viewBox="0 0 7 7" width="28" height="28" shape-rendering="crispEdges" fill="#ffffff" style="position:absolute;bottom:70px;display:none"><path d="' + STAR + '"/></svg>' +
+      '<svg class="puff" aria-hidden="true" viewBox="-1 -1 9 9" width="36" height="36" shape-rendering="crispEdges" fill="#ffffff" style="position:absolute;bottom:66px;display:none"><path d="' + STAR + '"/></svg>' +
       '<div class="fx" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:63px;height:24px;pointer-events:none"></div>' +
       '<svg class="bone" aria-hidden="true" viewBox="0 0 15 6" width="30" height="12" shape-rendering="crispEdges" fill="#fff4fb" style="position:absolute;bottom:0;display:none"><path d="' + BONE_STAGES[0] + '"/></svg>' +
       '<div class="bubble" role="status" style="display:none"></div>' +
@@ -386,7 +387,7 @@
       list[j].setAttribute('aria-label', 'Pop a balloon on dog ' + (d.id + 1));
       list[j].querySelector('.bc').setAttribute('fill', BALLOON_COLORS[d.cols[j]]);
     }
-    d.puffEl.style.left = (cx - 14) + 'px';
+    d.puffEl.style.left = (cx - 18) + 'px';
     d.puffEl.style.display = d.puff > 0 ? 'block' : 'none';
   }
 
@@ -456,8 +457,11 @@
       doorIn = doorInPx / zr.width * 100;
     }
     var dw = 64 / Math.max(1, zr.width) * 100;
-    /* phones: turn around with the same gap on the right as on the left (2%) */
-    var maxX = mobileMQ && mobileMQ.matches ? Math.min(90, 98 - dw) : 90;
+    /* phones: turn around just before the toolbar, which sits to the right of the dogs */
+    var maxX = 90;
+    if (mobileMQ && mobileMQ.matches && zr.width > 0) {
+      maxX = Math.max(10, (toolsEl.getBoundingClientRect().left - zr.left - 8 - 63) / zr.width * 100);
+    }
     return { edge: edge, fs: fs, door: door, doorIn: doorIn, dw: dw, maxX: maxX };
   }
 
@@ -591,9 +595,107 @@
 
   var S = { sel: 0, fade: 50, ov: '', a: { rec: 0, play: false, vol: 80, spd: 0, wait: false }, b: { rec: 0, play: false, vol: 80, spd: 0, wait: false } };
 
+  /* PHONE PLAYER: iPhones ignore volume changes on a normal audio element and go quiet while its
+     speed is changing. On touch devices each deck uses this Web Audio player instead. It has the
+     same methods and events as an audio element, so the rest of the mixer code doesn't change. */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var USE_PHONE_PLAYER = !!(AC && window.fetch && window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  var ctx = null;
+  function audioCtx() {
+    if (!ctx) {
+      /* keep playing when the phone's silent switch is on, like a normal audio element does */
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      ctx = new AC();
+    }
+    return ctx;
+  }
+  function PhonePlayer() {
+    var subs = {}, src = '', buf = null, node = null, amp = null, job = 0;
+    var vol = 1, rate = 1, pos = 0, t0 = 0;
+    var p = { paused: true };
+    function emit(n) { setTimeout(function () { (subs[n] || []).forEach(function (f) { f(); }); }, 0); }
+    function here() { return node ? pos + (ctx.currentTime - t0) * rate : pos; }
+    function stop() {
+      if (!node) return;
+      pos = here();
+      node.onended = null;
+      try { node.stop(); } catch (e) {}
+      node.disconnect();
+      node = null;
+    }
+    function start() {
+      if (node || !buf || p.paused) return;
+      if (!amp) { amp = ctx.createGain(); amp.gain.value = vol; amp.connect(ctx.destination); }
+      if (pos >= buf.duration) pos = 0;
+      node = ctx.createBufferSource();
+      node.buffer = buf;
+      node.playbackRate.value = rate;
+      node.connect(amp);
+      node.onended = function () { node = null; pos = 0; p.paused = true; emit('ended'); };
+      t0 = ctx.currentTime;
+      node.start(0, pos);
+      emit('playing');
+    }
+    function fetchTrack() {
+      var mine = ++job;
+      fetch(src).then(function (r) {
+        if (!r.ok) throw new Error('not found');
+        return r.arrayBuffer();
+      }).then(function (data) {
+        return new Promise(function (ok, no) { audioCtx().decodeAudioData(data, ok, no); });
+      }).then(function (b) {
+        if (mine !== job) return; /* another record was loaded meanwhile */
+        buf = b;
+        emit('canplay');
+        start();
+      }).catch(function () {
+        if (mine !== job) return;
+        src = ''; p.paused = true;
+        emit('error');
+      });
+    }
+    p.addEventListener = function (n, f) { (subs[n] = subs[n] || []).push(f); };
+    p.getAttribute = function () { return src || null; };
+    p.removeAttribute = function () { stop(); job++; src = ''; buf = null; pos = 0; p.paused = true; };
+    p.load = function () {};
+    p.pause = function () { stop(); p.paused = true; };
+    p.play = function () {
+      var c = audioCtx();
+      if (c.state !== 'running') c.resume();
+      p.paused = false;
+      if (buf) start(); else emit('waiting');
+      return Promise.resolve();
+    };
+    Object.defineProperty(p, 'src', {
+      get: function () { return src; },
+      set: function (v) { p.removeAttribute(); src = new URL(v, location.href).href; fetchTrack(); }
+    });
+    Object.defineProperty(p, 'currentTime', {
+      get: here,
+      set: function (v) { var on = !!node; stop(); pos = v; if (on) start(); }
+    });
+    Object.defineProperty(p, 'volume', {
+      get: function () { return vol; },
+      set: function (v) { if (v === vol) return; vol = v; if (amp) amp.gain.setTargetAtTime(v, ctx.currentTime, 0.015); }
+    });
+    Object.defineProperty(p, 'playbackRate', {
+      get: function () { return rate; },
+      set: function (v) {
+        if (v === rate) return;
+        if (node) { pos = here(); t0 = ctx.currentTime; node.playbackRate.value = v; }
+        rate = v;
+      }
+    });
+    return p;
+  }
+  /* a phone call or the lock screen can suspend the sound: pick it back up on return */
+  document.addEventListener('visibilitychange', function () {
+    if (ctx && !document.hidden && ctx.state !== 'running' && (S.a.play || S.b.play)) ctx.resume();
+  });
+
   var AUD = {};
   ['a', 'b'].forEach(function (k) {
-    var au = new Audio();
+    var au = USE_PHONE_PLAYER ? PhonePlayer() : new Audio();
     au.preload = 'none';
     try { au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false; } catch (e) {}
     au.addEventListener('waiting', function () { S[k].wait = true; renderDeck(k); });
