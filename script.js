@@ -57,7 +57,7 @@
     px('tip', 'M11 7h6v1h-6z M12 8h6v1h-6z');
   function isLight() { return document.documentElement.getAttribute('data-theme') === 'light'; }
   function applyCursors() {
-    var o = isLight() ? '#2b1233' : null;
+    var o = isLight() ? '#2a1245' : null;
     herobody.style.setProperty('--cur-hand', cursorURL(ICONS.hand, '#ffd0e8', o));
     herobody.style.setProperty('--cur-bone', cursorURL(ICONS.bone, '#ffffff', o));
   }
@@ -257,7 +257,7 @@
       cols: [], state: 'walk', t: 0, boneStage: 0, key: '', bonesShown: false, bubbleShown: false
     };
     var el = document.createElement('div');
-    el.className = 'dog';
+    el.className = i % 2 ? 'dog dog-extra' : 'dog'; /* every other dog is hidden on phones */
     el.style.cssText = 'position:absolute;width:63px;height:24px;';
     el.innerHTML =
       '<div class="balloons"></div>' +
@@ -455,7 +455,10 @@
       doorInPx = doorPx - ENTER_SHIFT;
       doorIn = doorInPx / zr.width * 100;
     }
-    return { edge: edge, fs: fs, door: door, doorIn: doorIn, dw: 64 / Math.max(1, zr.width) * 100 };
+    var dw = 64 / Math.max(1, zr.width) * 100;
+    /* phones: turn around with the same gap on the right as on the left (2%) */
+    var maxX = mobileMQ && mobileMQ.matches ? Math.min(90, 98 - dw) : 90;
+    return { edge: edge, fs: fs, door: door, doorIn: doorIn, dw: dw, maxX: maxX };
   }
 
   function step(d, m) {
@@ -469,7 +472,7 @@
         d.x += d.dir * 0.15;
         if (d.x < 2) { d.x = 2; d.dir = 1; }
         if (d.mode === 'stuck' && d.x >= m.edge) d.mode = 'top';
-        if (d.x > 90) { d.x = 90; d.dir = -1; }
+        if (d.x > m.maxX) { d.x = m.maxX; d.dir = -1; }
       }
       var cap = d.mode === 'stuck' ? m.fs : 1;
       d.f = reduce ? cap : Math.min(cap, d.f + 0.06);
@@ -524,7 +527,7 @@
     } else if (!reduce) {
       d.x += d.dir * 0.7;
       if (d.x < 2) { d.x = 2; d.dir = 1; }
-      if (d.x > 90) { d.x = 90; d.dir = -1; }
+      if (d.x > m.maxX) { d.x = m.maxX; d.dir = -1; }
       if (Math.random() < 0.02) d.dir = -d.dir;
       d.fr = 1 - d.fr;
     }
