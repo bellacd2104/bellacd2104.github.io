@@ -33,18 +33,26 @@
   var herobody = document.getElementById('herobody');
   /* ---- light / dark theme switch (choice saved in localStorage) ---- */
   var themeBtn = document.getElementById('theme');
-  var SUN = 'M5 0h1v2h-1z M5 9h1v2h-1z M0 5h2v1h-2z M9 5h2v1h-2z M3 3h5v5h-5z M1 1h1v1h-1z M9 1h1v1h-1z M1 9h1v1h-1z M9 9h1v1h-1z';
-  var MOON = 'M5 1h4v1h-4z M4 2h3v1h-3z M3 3h3v1h-3z M3 4h2v3h-2z M3 7h3v1h-3z M4 8h3v1h-3z M5 9h5v1h-5z';
+  /* light switch art, 22 x 22 pixels at 2px each. The lever is up in the light theme, down in the dark theme. */
+  function px(fill, d) { return '<path fill="' + fill + '" d="' + d + '"/>'; }
+  var PLATE =
+    px('#23264a', 'M0 0h22v22h-22z') +
+    px('#cbdcde', 'M1 1h20v20h-20z') +
+    px('#a9b6c4', 'M1 1h1v20h-1z M2 20h19v1h-19z') +
+    px('#f1f8f8', 'M2 1h19v1h-19z M20 2h1v18h-1z') +
+    px('#23264a', 'M3 3h1v1h-1z M18 3h1v1h-1z M3 18h1v1h-1z M18 18h1v1h-1z M8 4h6v14h-6z') +
+    px('#8c9bad', 'M9 5h4v12h-4z');
+  var LEVER_UP = px('#23264a', 'M7 4h8v8h-8z') + px('#f1f8f8', 'M8 5h6v2h-6z') + px('#dbe7e8', 'M8 7h6v3h-6z') + px('#a9b6c4', 'M8 10h6v1h-6z') + px('#5b6a80', 'M9 12h4v1h-4z');
+  var LEVER_DOWN = px('#23264a', 'M7 10h8v8h-8z') + px('#dbe7e8', 'M8 11h6v3h-6z') + px('#f1f8f8', 'M8 14h6v1h-6z') + px('#574a63', 'M8 15h6v2h-6z');
   function isLight() { return document.documentElement.getAttribute('data-theme') === 'light'; }
   function applyCursors() {
-    var o = isLight() ? '#2a1245' : null;
+    var o = isLight() ? '#2b1233' : null;
     herobody.style.setProperty('--cur-hand', cursorURL(ICONS.hand, '#ffd0e8', o));
     herobody.style.setProperty('--cur-bone', cursorURL(ICONS.bone, '#ffffff', o));
   }
   function paintThemeBtn() {
-    /* the icon shows what a click switches TO */
-    themeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" fill="currentColor"><path d="' + (isLight() ? MOON : SUN) + '"/></svg>';
-    themeBtn.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
+    themeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 22 22" width="44" height="44" shape-rendering="crispEdges">' + PLATE + (isLight() ? LEVER_UP : LEVER_DOWN) + '</svg>';
+    themeBtn.setAttribute('aria-checked', isLight() ? 'true' : 'false');
   }
   themeBtn.addEventListener('click', function () {
     var t = isLight() ? 'dark' : 'light';
@@ -683,9 +691,11 @@
   $('fade').addEventListener('input', function (e) { S.fade = Number(e.target.value); renderDeck('a'); renderDeck('b'); });
 
   /* ------------------------------------------------------------------ */
-  /* NOW PLAYING BAR: shows when a record has been played and the mixer is off screen */
+  /* NOW PLAYING BAR: top of the page, shows once a loaded record has been played */
   /* ------------------------------------------------------------------ */
-  var np = { el: $('np'), text: $('np-text'), btn: $('np-btn'), mixerVisible: true, last: [] };
+  var np = { el: $('np'), text: $('np-text'), btn: $('np-btn'), last: [] };
+  var NP_PLAY = 'M2 1h2v9h-2z M4 2h2v7h-2z M6 3h2v5h-2z M8 4h1v3h-1z';
+  var NP_PAUSE = 'M2 1h3v9h-3z M6 1h3v9h-3z';
   function isPlaying(k) { return S[k].play && !!recById(S[k].rec); }
   function npDecks() {
     var out = ['a', 'b'].filter(isPlaying);
@@ -697,13 +707,22 @@
     var playing = ['a', 'b'].filter(isPlaying);
     if (playing.length) np.last = playing;
     var ks = npDecks();
-    var show = ks.length > 0 && !np.mixerVisible;
+    var show = ks.length > 0;
     var t = ks.map(function (k) { return recById(S[k].rec).song; }).join(' X ');
     if (np.text.textContent !== t) np.text.textContent = t;
-    np.btn.textContent = playing.length ? 'pause' : 'play';
+    var icon = playing.length ? 'pause' : 'play';
+    if (np.btn.getAttribute('data-icon') !== icon) {
+      np.btn.setAttribute('data-icon', icon);
+      np.btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" fill="currentColor"><path d="' + (playing.length ? NP_PAUSE : NP_PLAY) + '"/></svg>';
+    }
     np.btn.setAttribute('aria-label', playing.length ? 'Pause the mixer' : 'Play the mixer');
+    if (np.el.hidden === !show) return;
+    /* the bar pushes the page down, so scroll by the same amount to keep your place */
+    var y = window.pageYOffset;
     np.el.hidden = !show;
-    document.body.classList.toggle('np-on', show);
+    var h = show ? np.el.offsetHeight : -48;
+    document.documentElement.classList.toggle('np-on', show);
+    if (y > 0) window.scrollTo({ top: Math.max(0, y + h), behavior: 'instant' });
   }
   np.btn.addEventListener('click', function () {
     var playing = ['a', 'b'].filter(isPlaying);
@@ -718,15 +737,5 @@
     }
     ks.forEach(renderDeck);
   });
-  var mixerEl = $('mixer');
-  if (mixerEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      np.mixerVisible = es[es.length - 1].isIntersecting;
-      renderNP();
-    }).observe(mixerEl);
-  } else {
-    np.mixerVisible = false;
-  }
-
   renderAll();
 })();
