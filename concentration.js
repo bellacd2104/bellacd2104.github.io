@@ -21,7 +21,8 @@
   var BACK =
     '<g shape-rendering="crispEdges"><rect width="76" height="110" fill="#c8ccff"/><path fill="#e37da1" d="M0 0h38v55h-38z M38 55h38v55h-38z"/></g>' +
     '<g fill="#f7aa45"><circle cx="37.8" cy="39.6" r="8.5"/><circle cx="23.9" cy="49.6" r="8.5"/><circle cx="51.7" cy="49.6" r="8.5"/><circle cx="29.2" cy="65.8" r="8.5"/><circle cx="46.4" cy="65.8" r="8.5"/></g>' +
-    '<circle cx="37.8" cy="54.2" r="9.6" fill="none" stroke="#f7aa45" stroke-width="5"/>';
+    '<circle cx="38" cy="54" r="12" fill="#f7aa45"/><circle cx="38" cy="54" r="7" fill="#c8ccff"/>' +
+    '<path fill="#e37da1" d="M38 47A7 7 0 0 0 31.07 55H38z M38 61A7 7 0 0 0 44.93 55H38z"/>';
 
   function face(card) {
     return '<rect width="76" height="110" fill="#facadd"/>' +
